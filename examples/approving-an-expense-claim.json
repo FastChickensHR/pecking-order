@@ -1,0 +1,51 @@
+{
+  "id": "approving-an-expense-claim",
+  "displayName": "Approving an expense claim",
+  "source": { "kind": "hand-written", "asOf": "2026-12-17", "from": "a neutral example for the drawing command" },
+  "lanes": [
+    { "id": "CLAIMANT", "displayName": "The person claiming" },
+    { "id": "APPROVER", "displayName": "Their approver" },
+    { "id": "FINANCE", "displayName": "Finance" }
+  ],
+  "parties": [{ "id": "BANK", "displayName": "The bank" }],
+  "phases": [
+    {
+      "id": "DRAFTING",
+      "displayName": "Drafting",
+      "description": "The claim has been started",
+      "advancingAction": null,
+      "endingWork": [{ "id": "DISCARD", "displayName": "Discard the claim", "kind": "TASK", "lane": "CLAIMANT" }]
+    },
+    {
+      "id": "SUBMITTED",
+      "displayName": "Submitted",
+      "description": "The claim waits for the approver",
+      "advancingAction": {
+        "id": "SUBMIT",
+        "displayName": "Submit the claim",
+        "kind": "TASK",
+        "lane": "CLAIMANT",
+        "checklist": [
+          { "id": "RECEIPTS", "displayName": "Attach the receipts" },
+          { "id": "PURPOSE", "displayName": "Say what it was for" }
+        ]
+      },
+      "otherWork": [{ "id": "NUDGE", "displayName": "Remind the approver", "kind": "TASK", "lane": "CLAIMANT" }]
+    },
+    {
+      "id": "APPROVED",
+      "displayName": "Approved",
+      "description": "The approver has agreed to pay it",
+      "advancingAction": { "id": "APPROVE", "displayName": "Approve the claim", "kind": "TASK", "lane": "APPROVER", "refusal": "Send it back", "checklist": [] }
+    },
+    {
+      "id": "PAID",
+      "displayName": "Paid",
+      "description": "The bank has confirmed the payment",
+      "advancingAction": { "id": "PAY", "displayName": "Pay the claim", "kind": "SEND", "lane": "FINANCE", "party": "BANK", "checklist": [] }
+    }
+  ],
+  "reminders": [
+    { "id": "NOT_YET_APPROVED", "displayName": "Not yet approved", "anchor": { "kind": "PHASE_START", "phase": "SUBMITTED" }, "lane": "APPROVER", "escalation": 2 }
+  ]
+}

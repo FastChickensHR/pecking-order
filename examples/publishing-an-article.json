@@ -1,0 +1,34 @@
+{
+  "id": "publishing-an-article",
+  "displayName": "Publishing an article",
+  "source": { "kind": "hand-written", "asOf": "2026-12-17", "from": "a neutral example for the drawing command" },
+  "lanes": [
+    { "id": "WRITER", "displayName": "The writer" },
+    { "id": "EDITOR", "displayName": "The editor" }
+  ],
+  "phases": [
+    { "id": "WRITING", "displayName": "Writing", "description": "The article has been started", "advancingAction": null },
+    {
+      "id": "IN_EDIT",
+      "displayName": "In edit",
+      "description": "The draft is with the editor",
+      "advancingAction": { "id": "HAND_IN", "displayName": "Hand in the draft", "kind": "TASK", "lane": "WRITER", "mayRepeat": true, "checklist": [{ "id": "HEADLINE", "displayName": "Write a headline" }] }
+    },
+    {
+      "id": "SCHEDULED",
+      "displayName": "Scheduled",
+      "description": "The editor has accepted it and set a day",
+      "advancingAction": { "id": "ACCEPT", "displayName": "Accept and schedule", "kind": "TASK", "lane": "EDITOR", "refusal": "Ask for changes", "checklist": [] },
+      "endingWork": [{ "id": "SPIKE", "displayName": "Drop the article", "kind": "TASK", "lane": "EDITOR" }]
+    },
+    {
+      "id": "PUBLISHED",
+      "displayName": "Published",
+      "description": "The article is out",
+      "advancingDate": { "id": "PUBLICATION_DAY", "displayName": "The publication day arrives" }
+    }
+  ],
+  "reminders": [
+    { "id": "PROOF", "displayName": "Last proofread", "anchor": { "kind": "PHASE_START", "phase": "PUBLISHED", "counts": "BACK" }, "lane": "WRITER", "escalation": 1 }
+  ]
+}

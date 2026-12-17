@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_publishing-an-article" targetNamespace="urn:pecking-order:processes">
+  <bpmn:collaboration id="Collaboration_publishing-an-article">
+    <bpmn:participant id="Participant_publishing-an-article" name="Publishing an article" processRef="Process_publishing-an-article" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_publishing-an-article" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_publishing-an-article">
+      <bpmn:lane id="Lane_WRITER" name="The writer">
+        <bpmn:flowNodeRef>WRITING</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IN_EDIT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PUBLISHED</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROOF__message</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PROOF__end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_EDITOR" name="The editor">
+        <bpmn:flowNodeRef>SCHEDULED</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IN_EDIT__decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PUBLICATION_DAY</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:subProcess id="WRITING" name="Writing">
+      <bpmn:startEvent id="WRITING__start" />
+      <bpmn:userTask id="HEADLINE" name="Write a headline" />
+      <bpmn:userTask id="HAND_IN" name="Hand in the draft" />
+      <bpmn:sequenceFlow id="Flow_WRITING__start__to__HEADLINE" sourceRef="WRITING__start" targetRef="HEADLINE" />
+      <bpmn:sequenceFlow id="Flow_HEADLINE__to__HAND_IN" sourceRef="HEADLINE" targetRef="HAND_IN" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="IN_EDIT" name="In edit">
+      <bpmn:userTask id="HAND_IN__again" name="Hand in the draft">
+        <bpmn:standardLoopCharacteristics />
+      </bpmn:userTask>
+      <bpmn:userTask id="ACCEPT" name="Accept and schedule" />
+      <bpmn:sequenceFlow id="Flow_HAND_IN__again__to__ACCEPT" sourceRef="HAND_IN__again" targetRef="ACCEPT" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SCHEDULED" name="Scheduled">
+      <bpmn:userTask id="SPIKE" name="Drop the article" />
+      <bpmn:endEvent id="SPIKE__end" />
+      <bpmn:sequenceFlow id="Flow_SPIKE__to__SPIKE__end" sourceRef="SPIKE" targetRef="SPIKE__end" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="PUBLISHED" name="Published">
+      <bpmn:endEvent id="PUBLISHED__end" />
+    </bpmn:subProcess>
+    <bpmn:exclusiveGateway id="IN_EDIT__decision" />
+    <bpmn:intermediateCatchEvent id="PUBLICATION_DAY" name="The publication day arrives">
+      <bpmn:timerEventDefinition />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:boundaryEvent id="PROOF__clock" attachedToRef="SCHEDULED" cancelActivity="false">
+      <bpmn:timerEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:sendTask id="PROOF__message" name="Remind the writer" />
+    <bpmn:endEvent id="PROOF__end" />
+    <bpmn:sequenceFlow id="Flow_WRITING__to__IN_EDIT" name="The draft is with the editor" sourceRef="WRITING" targetRef="IN_EDIT" />
+    <bpmn:sequenceFlow id="Flow_IN_EDIT__to__IN_EDIT__decision" sourceRef="IN_EDIT" targetRef="IN_EDIT__decision" />
+    <bpmn:sequenceFlow id="Flow_IN_EDIT__decision__to__SCHEDULED" name="The editor has accepted it and set a day" sourceRef="IN_EDIT__decision" targetRef="SCHEDULED" />
+    <bpmn:sequenceFlow id="Flow_IN_EDIT__decision__refused__WRITING" name="Ask for changes" sourceRef="IN_EDIT__decision" targetRef="WRITING" />
+    <bpmn:sequenceFlow id="Flow_SCHEDULED__to__PUBLICATION_DAY" sourceRef="SCHEDULED" targetRef="PUBLICATION_DAY" />
+    <bpmn:sequenceFlow id="Flow_PUBLICATION_DAY__to__PUBLISHED" name="The article is out" sourceRef="PUBLICATION_DAY" targetRef="PUBLISHED" />
+    <bpmn:sequenceFlow id="Flow_PROOF__clock__to__PROOF__message" name="Last proofread, counting back to Published" sourceRef="PROOF__clock" targetRef="PROOF__message" />
+    <bpmn:sequenceFlow id="Flow_PROOF__message__to__PROOF__end" sourceRef="PROOF__message" targetRef="PROOF__end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_publishing-an-article">
+    <bpmndi:BPMNPlane id="Plane_publishing-an-article" bpmnElement="Collaboration_publishing-an-article">
+      <bpmndi:BPMNShape id="Shape_Participant_publishing-an-article" bpmnElement="Participant_publishing-an-article" isHorizontal="true">
+        <dc:Bounds x="28" y="28" width="1838.18" height="434" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_WRITER" bpmnElement="Lane_WRITER" isHorizontal="true">
+        <dc:Bounds x="58" y="28" width="1808.18" height="232" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_EDITOR" bpmnElement="Lane_EDITOR" isHorizontal="true">
+        <dc:Bounds x="58" y="260" width="1808.18" height="202" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_WRITING" bpmnElement="WRITING" isExpanded="true">
+        <dc:Bounds x="124" y="34" width="380.84" height="112" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_WRITING__start" bpmnElement="WRITING__start">
+        <dc:Bounds x="150" y="86" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_HEADLINE" bpmnElement="HEADLINE">
+        <dc:Bounds x="214" y="72" width="116" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_HAND_IN" bpmnElement="HAND_IN">
+        <dc:Bounds x="360" y="72" width="118.84" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IN_EDIT" bpmnElement="IN_EDIT" isExpanded="true">
+        <dc:Bounds x="674.11" y="34" width="342.44" height="344" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_HAND_IN__again" bpmnElement="HAND_IN__again">
+        <dc:Bounds x="700.11" y="72" width="118.84" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ACCEPT" bpmnElement="ACCEPT">
+        <dc:Bounds x="848.95" y="304" width="141.59" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SCHEDULED" bpmnElement="SCHEDULED" isExpanded="true">
+        <dc:Bounds x="1247.5" y="266" width="232" height="192" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SPIKE" bpmnElement="SPIKE">
+        <dc:Bounds x="1273.5" y="384" width="116" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SPIKE__end" bpmnElement="SPIKE__end">
+        <dc:Bounds x="1419.5" y="398" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PUBLISHED" bpmnElement="PUBLISHED" isExpanded="true">
+        <dc:Bounds x="1754.18" y="34" width="86" height="112" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PUBLISHED__end" bpmnElement="PUBLISHED__end">
+        <dc:Bounds x="1780.18" y="86" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IN_EDIT__decision" bpmnElement="IN_EDIT__decision">
+        <dc:Bounds x="1038.55" y="314" width="42" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PUBLICATION_DAY" bpmnElement="PUBLICATION_DAY">
+        <dc:Bounds x="1550.17" y="318" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PROOF__clock" bpmnElement="PROOF__clock">
+        <dc:Bounds x="1387.5" y="441" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PROOF__message" bpmnElement="PROOF__message">
+        <dc:Bounds x="1438.5" y="182" width="123.74" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_PROOF__end" bpmnElement="PROOF__end">
+        <dc:Bounds x="1592.24" y="196" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_WRITING__start__to__HEADLINE" bpmnElement="Flow_WRITING__start__to__HEADLINE">
+        <di:waypoint x="184" y="103" />
+        <di:waypoint x="214" y="103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_HEADLINE__to__HAND_IN" bpmnElement="Flow_HEADLINE__to__HAND_IN">
+        <di:waypoint x="330" y="103" />
+        <di:waypoint x="360" y="103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_HAND_IN__again__to__ACCEPT" bpmnElement="Flow_HAND_IN__again__to__ACCEPT">
+        <di:waypoint x="818.95" y="103" />
+        <di:waypoint x="833.95" y="103" />
+        <di:waypoint x="833.95" y="335" />
+        <di:waypoint x="848.95" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_SPIKE__to__SPIKE__end" bpmnElement="Flow_SPIKE__to__SPIKE__end">
+        <di:waypoint x="1389.5" y="415" />
+        <di:waypoint x="1419.5" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_WRITING__to__IN_EDIT" bpmnElement="Flow_WRITING__to__IN_EDIT">
+        <di:waypoint x="504.84" y="103" />
+        <di:waypoint x="674.11" y="103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_IN_EDIT__to__IN_EDIT__decision" bpmnElement="Flow_IN_EDIT__to__IN_EDIT__decision">
+        <di:waypoint x="1016.55" y="335" />
+        <di:waypoint x="1038.55" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_IN_EDIT__decision__to__SCHEDULED" bpmnElement="Flow_IN_EDIT__decision__to__SCHEDULED">
+        <di:waypoint x="1080.55" y="335" />
+        <di:waypoint x="1247.5" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_IN_EDIT__decision__refused__WRITING" bpmnElement="Flow_IN_EDIT__decision__refused__WRITING">
+        <di:waypoint x="1059.55" y="314" />
+        <di:waypoint x="1059.55" y="40" />
+        <di:waypoint x="314.42" y="40" />
+        <di:waypoint x="314.42" y="34" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_SCHEDULED__to__PUBLICATION_DAY" bpmnElement="Flow_SCHEDULED__to__PUBLICATION_DAY">
+        <di:waypoint x="1479.5" y="335" />
+        <di:waypoint x="1550.17" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_PUBLICATION_DAY__to__PUBLISHED" bpmnElement="Flow_PUBLICATION_DAY__to__PUBLISHED">
+        <di:waypoint x="1584.17" y="335" />
+        <di:waypoint x="1728.18" y="335" />
+        <di:waypoint x="1728.18" y="103" />
+        <di:waypoint x="1754.18" y="103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_PROOF__clock__to__PROOF__message" bpmnElement="Flow_PROOF__clock__to__PROOF__message">
+        <di:waypoint x="1404.5" y="475" />
+        <di:waypoint x="1404.5" y="213" />
+        <di:waypoint x="1438.5" y="213" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_PROOF__message__to__PROOF__end" bpmnElement="Flow_PROOF__message__to__PROOF__end">
+        <di:waypoint x="1562.24" y="213" />
+        <di:waypoint x="1592.24" y="213" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
