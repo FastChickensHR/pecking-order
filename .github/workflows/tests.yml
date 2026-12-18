@@ -36,6 +36,14 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - name: The package npm would publish installs and draws
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try"
+          npm init -y >/dev/null
+          npm install "$RUNNER_TEMP"/fastchickenshr-pecking-order-*.tgz
+          cp -R "$GITHUB_WORKSPACE/examples" examples
+          npx pecking-order-draw examples/laid-out examples --check
 
   library:
     name: The Java library reads, checks and writes Peck
@@ -54,6 +62,9 @@ jobs:
           cache-dependency-path: java/pom.xml
       - if: steps.has.outputs.java == 'yes'
         run: mvn -B -f java/pom.xml test
+      - name: What Maven Central asks for builds, unsigned
+        if: steps.has.outputs.java == 'yes'
+        run: mvn -B -q -f java/pom.xml -Prelease -Dgpg.skip -DskipTests package
 
   examples:
     name: The command keeps the examples up to date

@@ -6,6 +6,7 @@
 
   <groupId>com.fastchickenshr</groupId>
   <artifactId>pecking-order</artifactId>
+  <!-- The release run sets the version from its tag. -->
   <version>0.0.0-SNAPSHOT</version>
   <name>Pecking Order</name>
   <description>Peck, a language for writing a process down, read, checked and laid out in Java.</description>
@@ -17,6 +18,21 @@
       <url>https://opensource.org/license/mit</url>
     </license>
   </licenses>
+
+  <developers>
+    <developer>
+      <name>Pecking Order Publisher</name>
+      <email>contact@fastchickenshr.com</email>
+      <organization>fastChickens</organization>
+      <organizationUrl>https://fastchickenshr.com</organizationUrl>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/FastChickensHR/pecking-order.git</connection>
+    <developerConnection>scm:git:https://github.com/FastChickensHR/pecking-order.git</developerConnection>
+    <url>https://github.com/FastChickensHR/pecking-order</url>
+  </scm>
 
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
@@ -44,6 +60,7 @@
         <targetPath>fonts</targetPath>
         <includes>
           <include>*.json</include>
+          <include>OFL-*.txt</include>
         </includes>
       </resource>
     </resources>
@@ -85,5 +102,68 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- What Maven Central asks of a release: sources, documentation, signatures. Run only by the release run. -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.3.1</version>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals><goal>jar-no-fork</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.11.2</version>
+            <configuration>
+              <doclint>all,-missing</doclint>
+            </configuration>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals><goal>jar</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.7</version>
+            <configuration>
+              <!-- The key and its passphrase come from the release run's secrets, never from a file here. -->
+              <signer>bc</signer>
+            </configuration>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals><goal>sign</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.9.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>true</autoPublish>
+              <waitUntil>published</waitUntil>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
 </project>

@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 java/target/
+drawing/dist/
+drawing/fonts/
+drawing/LICENSE
+*.tgz
