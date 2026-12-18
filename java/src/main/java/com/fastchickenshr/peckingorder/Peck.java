@@ -66,6 +66,29 @@ public final class Peck {
     return JsonForm.write(d);
   }
 
+  /** The Steps of a process, in words, between their markers; {@code definitionFile} is named in the first. */
+  public static String stepsInWords(Definition d, String definitionFile) {
+    return Entry.steps(d, definitionFile);
+  }
+
+  /** The Reminders a process owns, in words, between their markers. */
+  public static String remindersInWords(Definition d, String definitionFile) {
+    return Entry.reminders(d, definitionFile);
+  }
+
+  /**
+   * A process's entry with its Steps and Reminders written between their markers, and
+   * everything else in it left as it is.
+   *
+   * @param entryTemplate where a person finds the markers, named when the entry has none; empty
+   *     to name nowhere
+   * @throws IllegalArgumentException when the entry has no markers for one of the sections
+   */
+  public static String fillEntry(String markdown, Definition d, String definitionFile, String entryFile,
+      String entryTemplate) {
+    return Entry.fill(markdown, d, definitionFile, entryFile, entryTemplate);
+  }
+
   /** The words on the corner of a picture of a process written by hand, unless others are given. */
   public static final String CORNER_WORDS = "Written by hand";
 

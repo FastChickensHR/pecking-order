@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 22
       - run: node draw.mjs --self-test
+      - name: The examples' pictures and entries are up to date
+        run: node draw.mjs --dir examples --check
 
   picture:
     name: The TypeScript drawing draws today's pictures
