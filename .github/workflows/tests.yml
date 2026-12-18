@@ -10,16 +10,6 @@ permissions:
   contents: read
 
 jobs:
-  drawing:
-    name: The drawing command draws
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node draw.mjs --self-test
-
   picture:
     name: The TypeScript drawing draws today's pictures
     runs-on: ubuntu-latest

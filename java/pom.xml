@@ -39,7 +39,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- A folder of more processes to check, as in -Dmore=../somewhere; empty for none. -->
     <more></more>
-    <!-- A folder of the laid-out files the JavaScript writes for those processes; empty for none. -->
+    <!-- A folder of laid-out files to hold those processes' layout to, as in -DmoreLaidOut=../elsewhere; empty for none. -->
     <moreLaidOut></moreLaidOut>
   </properties>
 

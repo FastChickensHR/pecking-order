@@ -1,5 +1,5 @@
-// Every picture drawn from a laid-out process is byte for byte the picture the
-// JavaScript command draws today.
+// Every picture drawn from a laid-out process is byte for byte the example's
+// picture, first drawn by the JavaScript command that came before.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

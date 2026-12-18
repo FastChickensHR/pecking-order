@@ -14,7 +14,8 @@ import java.util.regex.Pattern;
  * the picture is drawn from, so the words and the picture never drift apart: its Steps, and the
  * Reminders it owns. Everything else in the entry is a person's to write.
  *
- * <p>A line-for-line port of the JavaScript, so both write the same words.
+ * <p>Ported line for line from the JavaScript that first wrote these words; each example's entry
+ * holds it to them.
  */
 final class Entry {
   private Entry() {}

@@ -10,7 +10,7 @@ If private reporting fails you for any reason, the human backstop is **contact@f
 
 ## What to look for
 
-The command reads JSON definitions and writes SVG, BPMN and Markdown files into the folder it is given. Of most interest: a definition that makes it write outside that folder, or one whose words come out unescaped in the SVG or BPMN it writes.
+The command reads processes written in Peck or JSON and writes SVG pictures, laid-out files and Markdown entries into the folders it is given. Of most interest: a process that makes it write outside those folders, or one whose words come out unescaped in the SVG it draws.
 
 ## Supported versions
 
