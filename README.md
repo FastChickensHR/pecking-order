@@ -26,7 +26,7 @@ phase Scheduled
 
 ## Status
 
-Early: version 0.x, so Peck may still change. The drawing has been used for real on a catalogue of business processes that is checked on every pull request. Until the first release is published, build it from this repository with Java 25 and Node 22.18 or later.
+Early: version 0.x, so Peck may still change. The examples are drawn again and checked on every pull request. Until the first release is published, build it from this repository with Java 25 and Node 22.18 or later.
 
 ## Use
 

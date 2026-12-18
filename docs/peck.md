@@ -164,7 +164,7 @@ Every lane, party, phase and step gets an id, made from its name: `In edit` beco
 ```text
 lanes
   approvers [SIGN_OFF]: The people who sign off
-phase Pending approval [AWAITING_SIGN_OFF]
+phase Ready to print [READY_FOR_PRESS]
 ```
 
 Two lanes, parties, phases, reminders or `can end with` endings with the same id are a mistake, and the checker says which.

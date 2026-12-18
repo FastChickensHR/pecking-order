@@ -10,7 +10,7 @@ Please include:
 - **What you expected** and **what you got**: the picture, the entry, or the message the command printed.
 - **Your Node version** (`node --version`) and the commit you are on.
 
-A picture drawn wrongly is the most useful report there is. The layout has so far been tuned against one catalogue of processes, and yours will find cases it has not seen.
+A picture drawn wrongly is the most useful report there is. The layout has so far been tuned against only a few processes, and yours will find cases it has not seen.
 
 ## Proposing a change
 
