@@ -1,0 +1,155 @@
+# Publishes a release of both halves, with one version, from one tag: the Java
+# library to Maven Central, then the drawing to npm, then proves each installs
+# and draws. Started only by pushing a tag such as v0.1.0, and it waits for the
+# owner's approval in the "release" environment before anything is published.
+#
+# A release on Maven Central can never be deleted or replaced.
+#
+# Secrets, in the "release" environment:
+#   MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD  a Maven Central publishing token
+#   MAVEN_GPG_KEY, MAVEN_GPG_PASSPHRASE             the signing key, ASCII-armoured, and its passphrase
+#   NPM_TOKEN                                       only for the very first npm release: npm lets a
+#                                                   package trust this run only once it exists. Delete
+#                                                   it once npm trusts this run; it is then not needed.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: The tag names a version, and every test passes
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: version
+        name: The version is the tag without its v, and the tag is on main
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main ||
+            { echo "The tag $GITHUB_REF_NAME is not on main. Only main is released."; exit 1; }
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: java/pom.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: mvn -B -f java/pom.xml verify
+      - run: npm ci && npm run check && npm test
+        working-directory: drawing
+      - name: Every example's entry and picture is up to date
+        run: |
+          java -jar java/target/pecking-order-*.jar examples --laid-out examples/laid-out --check
+          node drawing/src/cli.ts examples/laid-out examples --check
+          git diff --exit-code examples/laid-out
+
+  maven-central:
+    name: The Java library goes to Maven Central
+    needs: check
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+      - run: mvn -B -q -f java/pom.xml versions:set -DnewVersion=${{ needs.check.outputs.version }} -DgenerateBackupPoms=false
+      - name: Sign and publish, then wait until Maven Central has published it
+        run: mvn -B -f java/pom.xml -Prelease -DskipTests deploy
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar
+          path: java/target/pecking-order-${{ needs.check.outputs.version }}.jar
+
+  npm:
+    name: The drawing goes to npm
+    needs: [check, maven-central]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11
+      - run: npm ci
+        working-directory: drawing
+      - run: npm version ${{ needs.check.outputs.version }} --no-git-tag-version
+        working-directory: drawing
+      - name: Publish, with a token for the first release only, by trust after it
+        run: npm publish --access public
+        working-directory: drawing
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  github-release:
+    name: The release is noted on GitHub, with the command's jar
+    needs: [check, npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar
+      - run: gh release create "$GITHUB_REF_NAME" pecking-order-*.jar --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  installs:
+    name: On a clean machine, both install and draw
+    needs: [check, npm]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: examples
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the jar from Maven Central, waiting while it reaches every mirror
+        run: |
+          v=${{ needs.check.outputs.version }}
+          url="https://repo1.maven.org/maven2/com/fastchickenshr/pecking-order/$v/pecking-order-$v.jar"
+          for i in $(seq 1 60); do curl -fsSLo pecking-order.jar "$url" && break; echo "not there yet"; sleep 30; done
+          test -s pecking-order.jar
+      - name: Install the drawing from npm
+        run: |
+          mkdir try && cd try && npm init -y >/dev/null
+          for i in $(seq 1 20); do npm install "@fastchickenshr/pecking-order@${{ needs.check.outputs.version }}" && break; sleep 15; done
+      - name: Every example comes out up to date
+        run: |
+          java -jar pecking-order.jar examples --laid-out laid-out --check
+          (cd try && npx pecking-order-draw ../laid-out ../examples --check)
