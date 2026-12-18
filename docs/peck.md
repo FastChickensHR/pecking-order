@@ -101,7 +101,7 @@ Exactly one of these, under every phase but the first:
 ```
 
 - `do` — someone in a lane does something.
-- `send to` — someone in a lane sends something to a party. The party's answer is drawn coming back.
+- `send to` — someone in a lane sends something to a party. The party's answer is drawn coming back. The step is taken once what was sent has reached the party, not when someone pressed send.
 - `hear from` — someone in a lane is waiting to hear back from a party, and hearing is what moves things on.
 - `starts on` — a date arriving. Nobody makes a date come, so there is no lane and nothing to do first.
 
@@ -156,7 +156,7 @@ A phase may have any number of `also`, `stop when`, `can end with` and `remind` 
     wait: 2 days
 ```
 
-A **reminder** goes to a lane when nothing has happened for a while. Written under a phase, it counts from the day that phase starts; `2 times` means it repeats, each time after longer than the last (once, if you leave the number out). It speaks only while it is that lane's turn.
+A **reminder** goes to a lane when nothing has happened for a while. Written under a phase, it counts from the day that phase starts; `2 times` means it repeats, each time after longer than the last (once, if you leave the number out). It is quiet while it is another lane's turn. A phase's days start when the process enters it, start again when a refusal sends the process back into it, and do not start again when a step is repeated.
 
 `wait`, indented under the reminder, says how long it waits before each time: one number for each time, each longer than the last, in `working days` or in `days`. It is a default: whatever runs the process may change it, say for one customer. Leave it out and whatever runs the process must say. The picture does not show it; the steps in words do.
 
