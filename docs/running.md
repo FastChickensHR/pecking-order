@@ -42,6 +42,25 @@ for (Due d : runner.due(history, Instant.now())) {
 
 Ask `due` as often as you like: hourly is plenty. A reminder whose reason has passed is simply never due again, so there is nothing to cancel.
 
+## Keeping Cases, the easy way
+
+A program that already keeps what happened in its own tables can build each Case's record from them and call `Runner` directly. One that just wants it to work can use `Cases`, which keeps the records in a `CaseStore` and takes the time from a `Clock`:
+
+```java
+Cases cases = new Cases(runner, new InMemoryCaseStore(), Clock.systemUTC());
+cases.start("claim-17", ZoneId.of("Europe/Lisbon"));
+cases.checkOff("claim-17", "Attach the receipts");
+cases.checkOff("claim-17", "Say what it was for");
+cases.take("claim-17", "Submit the claim", "claimant", "kim");
+cases.refuse("claim-17", "Approve the claim", "approver", "ash", "The taxi receipt is missing");
+for (Due d : cases.due()) {
+  send(d);
+  cases.reminded(d);
+}
+```
+
+`InMemoryCaseStore` is for tests and small programs; anything else writes its own `CaseStore`, with one rule: `append` adds only if the record is still the length it was when read, and otherwise throws `CaseStore.Changed`. That is what stops two people from both approving at once: `Cases` decides each act on the record as read, and if someone added to it meanwhile, decides again on the fresh record, where the second approval is refused in words.
+
 ## What can happen in a Case
 
 | Happening | Recorded when |
