@@ -30,6 +30,9 @@ Early: version 0.x, so Peck may still change. The examples are drawn again and c
 
 ## Use
 
+To run a process, not only draw it, see [running a process](docs/running.md).
+
+
 Two halves, run one after the other. The Java library ([`java/`](java/), `com.fastchickenshr:pecking-order`) reads and checks every process in a folder, fills in each entry, and writes each **laid-out process**: every box, line and word of the picture with its exact place, as [`docs/laid-out-process.schema.json`](docs/laid-out-process.schema.json) describes. The TypeScript drawing ([`drawing/`](drawing/), `@fastchickenshr/pecking-order`) draws each picture from it. It only draws, so it runs the same in Node and in a browser.
 
 ```bash
