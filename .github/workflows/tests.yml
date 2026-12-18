@@ -1,0 +1,39 @@
+# Runs Pecking Order's tests on every pull request and on main.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  drawing:
+    name: The drawing command draws
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node draw.mjs --self-test
+
+  library:
+    name: The Java library reads, checks and writes Peck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when there is no Java library yet
+        id: has
+        run: test -f java/pom.xml && echo "java=yes" >> "$GITHUB_OUTPUT" || echo "No java/pom.xml on this branch yet."
+      - uses: actions/setup-java@v4
+        if: steps.has.outputs.java == 'yes'
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: java/pom.xml
+      - if: steps.has.outputs.java == 'yes'
+        run: mvn -B -f java/pom.xml test
