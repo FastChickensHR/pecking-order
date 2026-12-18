@@ -6,7 +6,7 @@
 //   pecking-order-draw <laid-out folder> <folder> --check     say which pictures are stale and fail
 //   pecking-order-draw ... --settings <file>                  the catalogue's own colours
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { drawFile, letteringFrom } from './node.ts'
@@ -109,6 +109,7 @@ function defaultLettering() {
   return letteringFrom(existsSync(join(packaged, 'archivo-700.woff2')) ? packaged : join(here, '..', '..', 'fonts'))
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+// npm runs the command through a link to this file, so the link is followed before comparing.
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
   process.exit(run(process.argv.slice(2)))
 }
