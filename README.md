@@ -1,22 +1,19 @@
 # Pecking Order
 
-**BPMN pictures you keep in your repository, drawn from a definition small enough to write by hand, and checked in your build like everything else.**
+**Pictures of your processes, kept in your repository, drawn from a few plain lines the people in the process can read, and checked in your build like everything else.**
 
-You write a short JSON file: who takes part, the Phases a process moves through in order, and the action that enters each one. You write **no arrows**: the order decides the flow, hence the name. One command draws:
+You write a process in **Peck**: who takes part, the Phases it moves through in order, and what moves it into each one. You write **no arrows**: the order decides the flow, hence the name. One command then draws:
 
 - an **SVG picture**, self-contained, with its lettering inside it, so it looks the same in a browser, an editor or a code review;
-- a **standard BPMN 2.0 file** with the same coordinates, which opens in bpmn.io, Camunda Modeler or any tool that reads the standard;
-- optionally, the **steps in words**, written into a Markdown file between two markers.
+- the **steps in words**, written into a Markdown entry between two markers, with everything else in the entry left to you.
 
-Run it with `--check` in a pull request and the build fails the moment a picture no longer matches the definition it was drawn from. A picture is drawn, never drawn on.
+Run it with `--check` in a pull request and the build fails the moment a picture or an entry no longer matches the process. A picture is drawn, never drawn on.
 
 ![Approving an expense claim](examples/approving-an-expense-claim.svg)
 
-*[`examples/approving-an-expense-claim.json`](examples/approving-an-expense-claim.json), drawn by this command. The BPMN file beside it is [`approving-an-expense-claim.bpmn`](examples/approving-an-expense-claim.bpmn).*
+*[`examples/approving-an-expense-claim.peck`](examples/approving-an-expense-claim.peck), drawn by the command, with [its entry](examples/approving-an-expense-claim.md).*
 
-## Peck, the language (preview)
-
-The JSON definition below is being replaced, for people, by **Peck**: a process written in plain lines that the people in it can read and correct. [The guide](docs/peck.md) explains every line, and each example in [`examples/`](examples/) is written in Peck beside its JSON. The Java library in [`java/`](java/) reads, checks and writes Peck and turns it into JSON and back (`mvn -f java test` runs its tests with Java 25). It also lays a process out: it writes the **laid-out process**, one file holding every box, circle, line and word of the picture with its exact place, described by [`docs/laid-out-process.schema.json`](docs/laid-out-process.schema.json). The Java layout writes that file to the last digit as today's JavaScript layout does; [`examples/laid-out/`](examples/laid-out/) holds it for each example, and both sides are tested against it. The picture can now be drawn from that file by the TypeScript drawing in [`drawing/`](drawing/): a pure function, laid-out process and lettering in, SVG out, with nothing to install at run time. Its tests hold every picture to the one the JavaScript command draws today, byte for byte (`cd drawing && npm ci && npm test`, with Node 22.18 or later). The Java library also writes an entry's Steps and Reminders in the very words the JavaScript writes; each example in [`examples/`](examples/) now has its entry, filled in by the command. The JavaScript command is still what draws your folder until the first release.
+## Peck
 
 ```text
 phase Scheduled
@@ -25,33 +22,26 @@ phase Scheduled
     can refuse: Ask for changes
 ```
 
+[The guide](docs/peck.md) explains every line. Peck borrows BPMN's ideas (lanes, messages to another party, reminders) and none of its notation.
+
 ## Status
 
-Early. The drawing has been used for real on a catalogue of business processes that is checked on every pull request, and it is being made general here. There is **no npm package yet**. Until the first release, clone the repository and run it with Node 22 or later. There is nothing to install.
+Early: version 0.x, so Peck may still change. The drawing has been used for real on a catalogue of business processes that is checked on every pull request. Until the first release is published, build it from this repository with Java 25 and Node 22.18 or later.
 
-## Use, with Peck (before the first release)
+## Use
 
-Two halves, run one after the other: Java reads, checks and lays out every process in a folder and fills in each entry; the TypeScript drawing draws each picture.
+Two halves, run one after the other. The Java library ([`java/`](java/), `com.fastchickenshr:pecking-order`) reads and checks every process in a folder, fills in each entry, and writes each **laid-out process**: every box, line and word of the picture with its exact place, as [`docs/laid-out-process.schema.json`](docs/laid-out-process.schema.json) describes. The TypeScript drawing ([`drawing/`](drawing/), `@fastchickenshr/pecking-order`) draws each picture from it. It only draws, so it runs the same in Node and in a browser.
 
 ```bash
 mvn -f java -DskipTests package                   # once: builds java/target/pecking-order-*.jar
+(cd drawing && npm ci)                            # once
 java -jar java/target/pecking-order-*.jar my-processes --laid-out build/laid-out
 node drawing/src/cli.ts build/laid-out my-processes
 ```
 
 Add `--check` to both to write nothing and fail when an entry or a picture is stale. `--only <name>` lays out one process, and `--settings <file>` gives both halves the catalogue's own words and colours. A process is a `<name>.peck` file, or a `<name>.json` one; kept in both forms, the two must say the same thing. The laid-out folder is the command's own: build it anywhere, and leave it out of your repository. The examples' are kept, in [`examples/laid-out/`](examples/laid-out/), only so the tests can hold both halves to them.
 
-## Use, as today
-
-```bash
-node draw.mjs --dir my-processes                 # draw every definition in the folder
-node draw.mjs --dir my-processes --check         # say what is stale, write nothing, fail if anything is
-node draw.mjs --dir my-processes --only signing-up
-node draw.mjs --dir my-processes --settings drawing.json
-node draw.mjs --self-test                        # prove the command still draws
-```
-
-For every `<name>.json` in the folder, it writes `<name>.svg` and `<name>.bpmn`. It also fills in the Steps and Reminders sections of `<name>.md` beside the definition. The entry needs these markers, and everything outside them is yours:
+Each process needs an entry, `<name>.md`, beside it, with these markers. Everything outside them is yours:
 
 ```markdown
 <!-- steps:begin -->
@@ -61,9 +51,21 @@ For every `<name>.json` in the folder, it writes `<name>.svg` and `<name>.bpmn`.
 <!-- reminders:end -->
 ```
 
-## The definition
+The command refuses a process it cannot draw honestly, and says why, with the line.
 
-A definition states only what is true of the process. Every arrow in the picture is worked out from the order of the Phases.
+## Settings
+
+A folder of processes can say a few things about itself in a JSON file passed with `--settings`. It names only what it changes:
+
+| Setting | Default | What it is |
+|---|---|---|
+| `cornerWords` | `Written by hand` | the label on a hand-written process's picture; `, as of <date>` follows when it gives one |
+| `entryTemplate` | *(none)* | where a person finds the markers, named when an entry has none |
+| `colour` | coop's light palette | any colour in `COLOUR` in [`drawing/src/svg.ts`](drawing/src/svg.ts), by name |
+
+## The JSON form
+
+A process can also be kept as JSON, for programs that write processes. It says exactly what Peck says; `java -jar pecking-order.jar` reads either, and `Peck.toJson` and `Peck.toPeck` turn one into the other.
 
 - `id`, `displayName`: the process and its name.
 - `source`: `kind` is `hand-written` or `code` (taken from a running system). A hand-written one may give `asOf` (a date) and `from` (where it was read from). A hand-written definition is marked in the corner of its picture.
@@ -74,29 +76,23 @@ A definition states only what is true of the process. Every arrow in the picture
   - **`otherWork`**: work that leaves the process where it is (resend, retry). It is drawn on its own row, joined to nothing.
   - **`endingWork`**: work that ends the process (withdraw, cancel). It is drawn with a way out to an end of its own.
   - **`outcomes`**: ways a Phase can end that nobody chose (refused, never answered). Each says only `id` and `displayName`. It is drawn off the chain, in the colour for trouble.
-  - **`advancingDate`**: instead of an action, a Phase entered by a date arriving. It says only `id` and `displayName`, and is drawn as the standard's waiting clock.
+  - **`advancingDate`**: instead of an action, a Phase entered by a date arriving. It says only `id` and `displayName`, and is drawn as a waiting clock.
 - `reminders`: each has `id`, `displayName`, an `anchor` (`{ kind: 'PHASE_START', phase, counts }`, where `counts` is `FORWARD` from the day a Phase begins, or `BACK` to it), a `lane` (who is reminded) and an `escalation` (how many reminders). A reminder is drawn as one clock on the Phase it counts from.
 
-The command refuses a definition it cannot draw honestly, and says why.
+## Tests
 
-In BPMN, a Phase is a Sub-Process, an action is a User Task, Send Task or Receive Task, a party is a second participant reached by message flows, a refusal is an exclusive gateway one Sub-Process back, and a reminder is a non-interrupting boundary timer.
+```bash
+mvn -f java test                  # Java 25
+(cd drawing && npm ci && npm test) # Node 22.18 or later
+```
 
-## Settings
-
-A folder of processes can say a few things about itself in a JSON file passed with `--settings`. It names only what it changes:
-
-| Setting | Default | What it is |
-|---|---|---|
-| `cornerWords` | `Written by hand` | the label on a hand-written definition's picture; `, as of <date>` follows when it gives one |
-| `targetNamespace` | `urn:pecking-order:processes` | the namespace written into every BPMN file |
-| `entryTemplate` | *(none)* | where a person finds the markers, named when an entry has none |
-| `colour` | coop's light palette | any colour in [`theme.mjs`](theme.mjs), by name |
+Each example's laid-out file, picture and entry is checked on every pull request.
 
 ## What this is not
 
-- **Not a canvas modeller.** [bpmn-js](https://bpmn.io) is that, and does it very well. Pecking Order starts from data, not from a drawing.
-- **Not a process engine,** yet. Camunda, Flowable and others run token flows. If Pecking Order ever runs anything, it will work out which Phase a case is in from what has happened.
-- **Not all of BPMN.** Today the only branch is a refusal back one Phase, because order implies the flow. Reading BPMN files, then decisions and flows (always optional), are next.
+- **Not a canvas modeller.** [bpmn-js](https://bpmn.io) is that, and does it very well. Pecking Order starts from words, not from a drawing.
+- **Not a BPMN tool.** It reads and writes no BPMN files.
+- **Not a process engine,** yet. If Pecking Order ever runs anything, it will work out which Phase a case is in from what has happened.
 
 ## Licence
 

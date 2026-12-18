@@ -4,7 +4,6 @@
   "description": "Draws the picture of a laid-out process: an SVG with its lettering inside, from the file the Pecking Order layout writes.",
   "keywords": [
     "process",
-    "bpmn",
     "svg",
     "diagram",
     "peck"

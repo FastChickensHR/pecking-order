@@ -43,8 +43,8 @@ import java.util.Set;
  * </ul>
  *
  * <p>Out comes the laid-out process: every box, circle, line and word with its place. This is a
- * line-for-line port of the JavaScript layout, with its arithmetic in the same order, so the two
- * write the same file to the last digit.
+ * line-for-line port of the JavaScript layout that came first, with its arithmetic in the same
+ * order; each example's laid-out file, which that layout wrote, holds it to the last digit.
  */
 final class Layout {
   private Layout() {}
