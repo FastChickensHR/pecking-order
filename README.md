@@ -14,6 +14,17 @@ Run it with `--check` in a pull request and the build fails the moment a picture
 
 *[`examples/approving-an-expense-claim.json`](examples/approving-an-expense-claim.json), drawn by this command. The BPMN file beside it is [`approving-an-expense-claim.bpmn`](examples/approving-an-expense-claim.bpmn).*
 
+## Peck, the language (preview)
+
+The JSON definition below is being replaced, for people, by **Peck**: a process written in plain lines that the people in it can read and correct. [The guide](docs/peck.md) explains every line, and each example in [`examples/`](examples/) is written in Peck beside its JSON. The command does not read `.peck` files yet; that is the next piece of work.
+
+```text
+phase Scheduled
+  means: The editor has accepted it and set a day
+  starts when editor do: Accept and schedule
+    can refuse: Ask for changes
+```
+
 ## Status
 
 Early. The drawing has been used for real on a catalogue of business processes that is checked on every pull request, and it is being made general here. There is **no npm package yet**. Until the first release, clone the repository and run it with Node 22 or later. There is nothing to install.

@@ -1,0 +1,32 @@
+process Approving an expense claim
+  from: a neutral example for the drawing command
+  as of: 2026-12-17
+
+lanes
+  claimant: The person claiming
+  approver: Their approver
+  finance: Finance
+
+parties
+  bank: The bank
+
+phase Drafting
+  means: The claim has been started
+  stop when claimant do: Discard the claim
+
+phase Submitted
+  means: The claim waits for the approver
+  starts when claimant do: Submit the claim
+    first: Attach the receipts
+    first: Say what it was for
+  also claimant do: Remind the approver
+  remind approver 2 times: Not yet approved
+
+phase Approved
+  means: The approver has agreed to pay it
+  starts when approver do: Approve the claim
+    can refuse: Send it back
+
+phase Paid
+  means: The bank has confirmed the payment
+  starts when finance send to bank: Pay the claim
