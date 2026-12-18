@@ -6,7 +6,7 @@ A neutral example of a process, written in Peck in [publishing-an-article.peck](
 
 ## Steps
 
-<!-- steps:begin — written by the drawing command from publishing-an-article.json; do not edit between the markers -->
+<!-- steps:begin — written by the drawing command from publishing-an-article.peck; do not edit between the markers -->
 1. **Writing** — The article has been started.
    - Whose turn: the writer.
    - Checklist, in order: Write a headline.
@@ -24,6 +24,6 @@ A neutral example of a process, written in Peck in [publishing-an-article.peck](
 
 ## Reminders
 
-<!-- reminders:begin — written by the drawing command from publishing-an-article.json; do not edit between the markers -->
+<!-- reminders:begin — written by the drawing command from publishing-an-article.peck; do not edit between the markers -->
 - **Last proofread** — counts back to the day **Published** begins; the writer are reminded once.
 <!-- reminders:end -->
