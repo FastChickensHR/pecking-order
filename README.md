@@ -77,6 +77,6 @@ A folder of processes can say a few things about itself in a JSON file passed wi
 
 ## Licence
 
-The code is [MIT](LICENSE). The lettering in [`fonts/`](fonts/) is Archivo and Public Sans under the SIL Open Font License, and both licence texts are there. The default colours are from [coop](https://github.com/FastChickensHR/coop), our MIT design system. Names and marks: see [TRADEMARK.md](TRADEMARK.md).
+The code is [MIT](LICENSE). The lettering in [`fonts/`](fonts/) is not: it is Archivo and Public Sans under the SIL Open Font License, as [NOTICE](NOTICE) says, and both licence texts are there. The default colours are from [coop](https://github.com/FastChickensHR/coop), our MIT design system. Names and marks: see [TRADEMARK.md](TRADEMARK.md).
 
 Made by FastChickens HR, beside [edi](https://github.com/FastChickensHR/edi) and [coop](https://github.com/FastChickensHR/coop).
