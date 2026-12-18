@@ -16,7 +16,7 @@ Run it with `--check` in a pull request and the build fails the moment a picture
 
 ## Peck, the language (preview)
 
-The JSON definition below is being replaced, for people, by **Peck**: a process written in plain lines that the people in it can read and correct. [The guide](docs/peck.md) explains every line, and each example in [`examples/`](examples/) is written in Peck beside its JSON. The command does not read `.peck` files yet; that is the next piece of work.
+The JSON definition below is being replaced, for people, by **Peck**: a process written in plain lines that the people in it can read and correct. [The guide](docs/peck.md) explains every line, and each example in [`examples/`](examples/) is written in Peck beside its JSON. The Java library in [`java/`](java/) reads, checks and writes Peck and turns it into JSON and back (`mvn -f java test` runs its tests with Java 25). The drawing command does not draw from `.peck` files yet; that is the next piece of work.
 
 ```text
 phase Scheduled
