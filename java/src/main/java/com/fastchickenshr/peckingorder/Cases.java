@@ -6,7 +6,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Runs Cases kept in a {@link CaseStore}, with the time from a {@link Clock}: a convenience
@@ -98,6 +100,18 @@ public final class Cases {
     return store.cases().stream()
         .filter(id -> !runner.now(store.history(id), at).over())
         .toList();
+  }
+
+  /**
+   * Why {@code newer} can't take the place of the process these Cases run, as {@link
+   * Runner#checkChange} says, for every open Case. None means it can: run the Cases with a new
+   * {@code Cases} for the newer version, and each carries on where it is.
+   */
+  public List<String> checkChange(Definition newer) {
+    Instant at = clock.instant();
+    Map<String, List<Happening>> open = new LinkedHashMap<>();
+    for (String id : open()) open.put(id, store.history(id));
+    return runner.checkChange(newer, open, at);
   }
 
   /** The reminders due now, in every open Case. */

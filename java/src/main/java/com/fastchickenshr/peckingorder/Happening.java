@@ -16,8 +16,11 @@ public sealed interface Happening {
   /** When it happened. */
   Instant at();
 
-  /** The Case began, in the first phase. {@code zone} is where its days are counted. */
-  record Started(String caseId, ZoneId zone, Instant at) implements Happening {}
+  /**
+   * The Case began, in the first phase. {@code zone} is where its days are counted, and
+   * {@code version} is the version of the process it started under ({@link Runner#version}).
+   */
+  record Started(String caseId, ZoneId zone, String version, Instant at) implements Happening {}
 
   /** Someone in {@code lane} took the step {@code step}. A step sent to a party is taken once it has reached them. */
   record Took(String step, String lane, String by, Instant at) implements Happening {}
