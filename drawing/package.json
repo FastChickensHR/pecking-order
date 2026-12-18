@@ -1,0 +1,28 @@
+{
+  "name": "@fastchickenshr/pecking-order",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Draws the picture of a laid-out process: an SVG with its lettering inside, from the file the Pecking Order layout writes.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/svg.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FastChickensHR/pecking-order.git",
+    "directory": "drawing"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

@@ -20,6 +20,23 @@ jobs:
           node-version: 22
       - run: node draw.mjs --self-test
 
+  picture:
+    name: The TypeScript drawing draws today's pictures
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: drawing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: drawing/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+
   library:
     name: The Java library reads, checks and writes Peck
     runs-on: ubuntu-latest
