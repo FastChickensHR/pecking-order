@@ -1,0 +1,119 @@
+{
+  "id": "returning-a-parcel",
+  "displayName": "Returning a parcel",
+  "source": {
+    "kind": "hand-written",
+    "asOf": "2026-12-18",
+    "from": "a neutral example for the drawing command"
+  },
+  "lanes": [
+    {
+      "id": "CUSTOMER",
+      "displayName": "The customer"
+    },
+    {
+      "id": "SUPPORT",
+      "displayName": "Customer support"
+    }
+  ],
+  "parties": [
+    {
+      "id": "COURIER",
+      "displayName": "The courier"
+    }
+  ],
+  "phases": [
+    {
+      "id": "ASKED",
+      "displayName": "Asked",
+      "description": "The customer has asked to send something back",
+      "advancingAction": null,
+      "endingWork": [
+        {
+          "id": "CANCEL_THE_RETURN",
+          "displayName": "Cancel the return",
+          "kind": "TASK",
+          "lane": "CUSTOMER",
+          "checklist": []
+        },
+        {
+          "id": "DECLINE_THE_RETURN",
+          "displayName": "Decline the return",
+          "kind": "TASK",
+          "lane": "SUPPORT",
+          "checklist": []
+        }
+      ]
+    },
+    {
+      "id": "APPROVED",
+      "displayName": "Approved",
+      "description": "Support has agreed to take it back",
+      "advancingAction": {
+        "id": "APPROVE_THE_RETURN",
+        "displayName": "Approve the return",
+        "kind": "TASK",
+        "lane": "SUPPORT",
+        "checklist": [
+          {
+            "id": "CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS",
+            "displayName": "Check it was bought in the last 30 days"
+          }
+        ]
+      }
+    },
+    {
+      "id": "COLLECTION_BOOKED",
+      "displayName": "Collection booked",
+      "description": "The courier has been booked to collect the parcel",
+      "advancingAction": {
+        "id": "BOOK_A_COLLECTION",
+        "displayName": "Book a collection",
+        "kind": "SEND",
+        "lane": "SUPPORT",
+        "party": "COURIER",
+        "checklist": []
+      },
+      "otherWork": [
+        {
+          "id": "CHANGE_THE_COLLECTION_DAY",
+          "displayName": "Change the collection day",
+          "kind": "TASK",
+          "lane": "CUSTOMER",
+          "checklist": []
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "THE_COURIER_COULD_NOT_FIND_THE_ADDRESS",
+          "displayName": "The courier could not find the address"
+        }
+      ]
+    },
+    {
+      "id": "REFUNDED",
+      "displayName": "Refunded",
+      "description": "The money is back with the customer",
+      "advancingAction": {
+        "id": "THE_PARCEL_ARRIVED_BACK",
+        "displayName": "The parcel arrived back",
+        "kind": "RECEIVE",
+        "lane": "SUPPORT",
+        "party": "COURIER",
+        "checklist": []
+      }
+    }
+  ],
+  "reminders": [
+    {
+      "id": "NOT_YET_COLLECTED",
+      "displayName": "Not yet collected",
+      "anchor": {
+        "kind": "PHASE_START",
+        "phase": "COLLECTION_BOOKED"
+      },
+      "lane": "SUPPORT",
+      "escalation": 2
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   <bpmn:collaboration id="Collaboration_approving-an-expense-claim">
     <bpmn:participant id="Participant_approving-an-expense-claim" name="Approving an expense claim" processRef="Process_approving-an-expense-claim" />
     <bpmn:participant id="Participant_BANK" name="The bank" />
-    <bpmn:messageFlow id="Flow_PAY__to__BANK" sourceRef="PAY" targetRef="Participant_BANK" />
-    <bpmn:messageFlow id="Flow_BANK__to__PAY__answer" sourceRef="Participant_BANK" targetRef="PAY__answer" />
+    <bpmn:messageFlow id="Flow_PAY_THE_CLAIM__to__BANK" sourceRef="PAY_THE_CLAIM" targetRef="Participant_BANK" />
+    <bpmn:messageFlow id="Flow_BANK__to__PAY_THE_CLAIM__answer" sourceRef="Participant_BANK" targetRef="PAY_THE_CLAIM__answer" />
   </bpmn:collaboration>
   <bpmn:process id="Process_approving-an-expense-claim" isExecutable="false">
     <bpmn:laneSet id="LaneSet_approving-an-expense-claim">
@@ -24,27 +24,27 @@
     </bpmn:laneSet>
     <bpmn:subProcess id="DRAFTING" name="Drafting">
       <bpmn:startEvent id="DRAFTING__start" />
-      <bpmn:userTask id="RECEIPTS" name="Attach the receipts" />
-      <bpmn:userTask id="PURPOSE" name="Say what it was for" />
-      <bpmn:userTask id="SUBMIT" name="Submit the claim" />
-      <bpmn:userTask id="DISCARD" name="Discard the claim" />
-      <bpmn:endEvent id="DISCARD__end" />
-      <bpmn:sequenceFlow id="Flow_DRAFTING__start__to__RECEIPTS" sourceRef="DRAFTING__start" targetRef="RECEIPTS" />
-      <bpmn:sequenceFlow id="Flow_RECEIPTS__to__PURPOSE" sourceRef="RECEIPTS" targetRef="PURPOSE" />
-      <bpmn:sequenceFlow id="Flow_PURPOSE__to__SUBMIT" sourceRef="PURPOSE" targetRef="SUBMIT" />
-      <bpmn:sequenceFlow id="Flow_DISCARD__to__DISCARD__end" sourceRef="DISCARD" targetRef="DISCARD__end" />
+      <bpmn:userTask id="ATTACH_THE_RECEIPTS" name="Attach the receipts" />
+      <bpmn:userTask id="SAY_WHAT_IT_WAS_FOR" name="Say what it was for" />
+      <bpmn:userTask id="SUBMIT_THE_CLAIM" name="Submit the claim" />
+      <bpmn:userTask id="DISCARD_THE_CLAIM" name="Discard the claim" />
+      <bpmn:endEvent id="DISCARD_THE_CLAIM__end" />
+      <bpmn:sequenceFlow id="Flow_DRAFTING__start__to__ATTACH_THE_RECEIPTS" sourceRef="DRAFTING__start" targetRef="ATTACH_THE_RECEIPTS" />
+      <bpmn:sequenceFlow id="Flow_ATTACH_THE_RECEIPTS__to__SAY_WHAT_IT_WAS_FOR" sourceRef="ATTACH_THE_RECEIPTS" targetRef="SAY_WHAT_IT_WAS_FOR" />
+      <bpmn:sequenceFlow id="Flow_SAY_WHAT_IT_WAS_FOR__to__SUBMIT_THE_CLAIM" sourceRef="SAY_WHAT_IT_WAS_FOR" targetRef="SUBMIT_THE_CLAIM" />
+      <bpmn:sequenceFlow id="Flow_DISCARD_THE_CLAIM__to__DISCARD_THE_CLAIM__end" sourceRef="DISCARD_THE_CLAIM" targetRef="DISCARD_THE_CLAIM__end" />
     </bpmn:subProcess>
     <bpmn:subProcess id="SUBMITTED" name="Submitted">
-      <bpmn:userTask id="APPROVE" name="Approve the claim" />
-      <bpmn:userTask id="NUDGE" name="Remind the approver" />
+      <bpmn:userTask id="APPROVE_THE_CLAIM" name="Approve the claim" />
+      <bpmn:userTask id="REMIND_THE_APPROVER" name="Remind the approver" />
     </bpmn:subProcess>
     <bpmn:subProcess id="APPROVED" name="Approved">
-      <bpmn:sendTask id="PAY" name="Pay the claim" />
+      <bpmn:sendTask id="PAY_THE_CLAIM" name="Pay the claim" />
     </bpmn:subProcess>
     <bpmn:subProcess id="PAID" name="Paid">
-      <bpmn:receiveTask id="PAY__answer" name="The bank's answer" />
+      <bpmn:receiveTask id="PAY_THE_CLAIM__answer" name="The bank's answer" />
       <bpmn:endEvent id="PAID__end" />
-      <bpmn:sequenceFlow id="Flow_PAY__answer__to__PAID__end" sourceRef="PAY__answer" targetRef="PAID__end" />
+      <bpmn:sequenceFlow id="Flow_PAY_THE_CLAIM__answer__to__PAID__end" sourceRef="PAY_THE_CLAIM__answer" targetRef="PAID__end" />
     </bpmn:subProcess>
     <bpmn:exclusiveGateway id="SUBMITTED__decision" />
     <bpmn:boundaryEvent id="NOT_YET_APPROVED__clock" attachedToRef="SUBMITTED" cancelActivity="false">
@@ -80,40 +80,40 @@
       <bpmndi:BPMNShape id="Shape_DRAFTING__start" bpmnElement="DRAFTING__start">
         <dc:Bounds x="150" y="86" width="34" height="34" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_RECEIPTS" bpmnElement="RECEIPTS">
+      <bpmndi:BPMNShape id="Shape_ATTACH_THE_RECEIPTS" bpmnElement="ATTACH_THE_RECEIPTS">
         <dc:Bounds x="214" y="72" width="131.81" height="62" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_PURPOSE" bpmnElement="PURPOSE">
+      <bpmndi:BPMNShape id="Shape_SAY_WHAT_IT_WAS_FOR" bpmnElement="SAY_WHAT_IT_WAS_FOR">
         <dc:Bounds x="375.81" y="72" width="130.28" height="62" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_SUBMIT" bpmnElement="SUBMIT">
+      <bpmndi:BPMNShape id="Shape_SUBMIT_THE_CLAIM" bpmnElement="SUBMIT_THE_CLAIM">
         <dc:Bounds x="536.09" y="72" width="118.54" height="62" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_DISCARD" bpmnElement="DISCARD">
+      <bpmndi:BPMNShape id="Shape_DISCARD_THE_CLAIM" bpmnElement="DISCARD_THE_CLAIM">
         <dc:Bounds x="150" y="152" width="120.73" height="62" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_DISCARD__end" bpmnElement="DISCARD__end">
+      <bpmndi:BPMNShape id="Shape_DISCARD_THE_CLAIM__end" bpmnElement="DISCARD_THE_CLAIM__end">
         <dc:Bounds x="300.73" y="166" width="34" height="34" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_SUBMITTED" bpmnElement="SUBMITTED" isExpanded="true">
         <dc:Bounds x="831.73" y="34" width="192.51" height="314" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_APPROVE" bpmnElement="APPROVE">
+      <bpmndi:BPMNShape id="Shape_APPROVE_THE_CLAIM" bpmnElement="APPROVE_THE_CLAIM">
         <dc:Bounds x="857.73" y="274" width="125.5" height="62" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_NUDGE" bpmnElement="NUDGE">
+      <bpmndi:BPMNShape id="Shape_REMIND_THE_APPROVER" bpmnElement="REMIND_THE_APPROVER">
         <dc:Bounds x="857.73" y="152" width="140.51" height="62" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_APPROVED" bpmnElement="APPROVED" isExpanded="true">
         <dc:Bounds x="1249.62" y="468" width="168" height="112" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_PAY" bpmnElement="PAY">
+      <bpmndi:BPMNShape id="Shape_PAY_THE_CLAIM" bpmnElement="PAY_THE_CLAIM">
         <dc:Bounds x="1275.62" y="506" width="116" height="62" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_PAID" bpmnElement="PAID" isExpanded="true">
         <dc:Bounds x="1574.56" y="34" width="243.66" height="546" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Shape_PAY__answer" bpmnElement="PAY__answer">
+      <bpmndi:BPMNShape id="Shape_PAY_THE_CLAIM__answer" bpmnElement="PAY_THE_CLAIM__answer">
         <dc:Bounds x="1600.56" y="506" width="127.66" height="62" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Shape_PAID__end" bpmnElement="PAID__end">
@@ -134,23 +134,23 @@
       <bpmndi:BPMNShape id="Shape_Participant_BANK" bpmnElement="Participant_BANK" isHorizontal="true">
         <dc:Bounds x="58" y="634" width="1786.22" height="54" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Edge_Flow_DRAFTING__start__to__RECEIPTS" bpmnElement="Flow_DRAFTING__start__to__RECEIPTS">
+      <bpmndi:BPMNEdge id="Edge_Flow_DRAFTING__start__to__ATTACH_THE_RECEIPTS" bpmnElement="Flow_DRAFTING__start__to__ATTACH_THE_RECEIPTS">
         <di:waypoint x="184" y="103" />
         <di:waypoint x="214" y="103" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_RECEIPTS__to__PURPOSE" bpmnElement="Flow_RECEIPTS__to__PURPOSE">
+      <bpmndi:BPMNEdge id="Edge_Flow_ATTACH_THE_RECEIPTS__to__SAY_WHAT_IT_WAS_FOR" bpmnElement="Flow_ATTACH_THE_RECEIPTS__to__SAY_WHAT_IT_WAS_FOR">
         <di:waypoint x="345.81" y="103" />
         <di:waypoint x="375.81" y="103" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_PURPOSE__to__SUBMIT" bpmnElement="Flow_PURPOSE__to__SUBMIT">
+      <bpmndi:BPMNEdge id="Edge_Flow_SAY_WHAT_IT_WAS_FOR__to__SUBMIT_THE_CLAIM" bpmnElement="Flow_SAY_WHAT_IT_WAS_FOR__to__SUBMIT_THE_CLAIM">
         <di:waypoint x="506.09" y="103" />
         <di:waypoint x="536.09" y="103" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_DISCARD__to__DISCARD__end" bpmnElement="Flow_DISCARD__to__DISCARD__end">
+      <bpmndi:BPMNEdge id="Edge_Flow_DISCARD_THE_CLAIM__to__DISCARD_THE_CLAIM__end" bpmnElement="Flow_DISCARD_THE_CLAIM__to__DISCARD_THE_CLAIM__end">
         <di:waypoint x="270.73" y="183" />
         <di:waypoint x="300.73" y="183" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_PAY__answer__to__PAID__end" bpmnElement="Flow_PAY__answer__to__PAID__end">
+      <bpmndi:BPMNEdge id="Edge_Flow_PAY_THE_CLAIM__answer__to__PAID__end" bpmnElement="Flow_PAY_THE_CLAIM__answer__to__PAID__end">
         <di:waypoint x="1728.22" y="537" />
         <di:waypoint x="1743.22" y="537" />
         <di:waypoint x="1743.22" y="103" />
@@ -191,11 +191,11 @@
         <di:waypoint x="1105.11" y="415" />
         <di:waypoint x="1135.11" y="415" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_PAY__to__BANK" bpmnElement="Flow_PAY__to__BANK">
+      <bpmndi:BPMNEdge id="Edge_Flow_PAY_THE_CLAIM__to__BANK" bpmnElement="Flow_PAY_THE_CLAIM__to__BANK">
         <di:waypoint x="1333.62" y="568" />
         <di:waypoint x="1333.62" y="634" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Edge_Flow_BANK__to__PAY__answer" bpmnElement="Flow_BANK__to__PAY__answer">
+      <bpmndi:BPMNEdge id="Edge_Flow_BANK__to__PAY_THE_CLAIM__answer" bpmnElement="Flow_BANK__to__PAY_THE_CLAIM__answer">
         <di:waypoint x="1664.39" y="634" />
         <di:waypoint x="1664.39" y="568" />
       </bpmndi:BPMNEdge>

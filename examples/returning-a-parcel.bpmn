@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_returning-a-parcel" targetNamespace="urn:pecking-order:processes">
+  <bpmn:collaboration id="Collaboration_returning-a-parcel">
+    <bpmn:participant id="Participant_returning-a-parcel" name="Returning a parcel" processRef="Process_returning-a-parcel" />
+    <bpmn:participant id="Participant_COURIER" name="The courier" />
+    <bpmn:messageFlow id="Flow_BOOK_A_COLLECTION__to__COURIER" sourceRef="BOOK_A_COLLECTION" targetRef="Participant_COURIER" />
+    <bpmn:messageFlow id="Flow_COURIER__to__BOOK_A_COLLECTION__answer" sourceRef="Participant_COURIER" targetRef="BOOK_A_COLLECTION__answer" />
+    <bpmn:messageFlow id="Flow_COURIER__to__THE_PARCEL_ARRIVED_BACK" sourceRef="Participant_COURIER" targetRef="THE_PARCEL_ARRIVED_BACK" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_returning-a-parcel" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_returning-a-parcel">
+      <bpmn:lane id="Lane_CUSTOMER" name="The customer">
+        <bpmn:flowNodeRef>ASKED</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COLLECTION_BOOKED</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>REFUNDED</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SUPPORT" name="Customer support">
+        <bpmn:flowNodeRef>APPROVED</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NOT_YET_COLLECTED__message</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NOT_YET_COLLECTED__end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:subProcess id="ASKED" name="Asked">
+      <bpmn:startEvent id="ASKED__start" />
+      <bpmn:userTask id="CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS" name="Check it was bought in the last 30 days" />
+      <bpmn:userTask id="APPROVE_THE_RETURN" name="Approve the return" />
+      <bpmn:userTask id="CANCEL_THE_RETURN" name="Cancel the return" />
+      <bpmn:endEvent id="CANCEL_THE_RETURN__end" />
+      <bpmn:userTask id="DECLINE_THE_RETURN" name="Decline the return" />
+      <bpmn:endEvent id="DECLINE_THE_RETURN__end" />
+      <bpmn:sequenceFlow id="Flow_ASKED__start__to__CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS" sourceRef="ASKED__start" targetRef="CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS" />
+      <bpmn:sequenceFlow id="Flow_CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS__to__APPROVE_THE_RETURN" sourceRef="CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS" targetRef="APPROVE_THE_RETURN" />
+      <bpmn:sequenceFlow id="Flow_CANCEL_THE_RETURN__to__CANCEL_THE_RETURN__end" sourceRef="CANCEL_THE_RETURN" targetRef="CANCEL_THE_RETURN__end" />
+      <bpmn:sequenceFlow id="Flow_DECLINE_THE_RETURN__to__DECLINE_THE_RETURN__end" sourceRef="DECLINE_THE_RETURN" targetRef="DECLINE_THE_RETURN__end" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="APPROVED" name="Approved">
+      <bpmn:sendTask id="BOOK_A_COLLECTION" name="Book a collection" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="COLLECTION_BOOKED" name="Collection booked">
+      <bpmn:receiveTask id="BOOK_A_COLLECTION__answer" name="The courier's answer" />
+      <bpmn:receiveTask id="THE_PARCEL_ARRIVED_BACK" name="The parcel arrived back" />
+      <bpmn:userTask id="CHANGE_THE_COLLECTION_DAY" name="Change the collection day" />
+      <bpmn:endEvent id="THE_COURIER_COULD_NOT_FIND_THE_ADDRESS" name="The courier could not find the address" />
+      <bpmn:sequenceFlow id="Flow_BOOK_A_COLLECTION__answer__to__THE_PARCEL_ARRIVED_BACK" sourceRef="BOOK_A_COLLECTION__answer" targetRef="THE_PARCEL_ARRIVED_BACK" />
+      <bpmn:sequenceFlow id="Flow_THE_PARCEL_ARRIVED_BACK__to__THE_COURIER_COULD_NOT_FIND_THE_ADDRESS" name="The courier could not find the address" sourceRef="THE_PARCEL_ARRIVED_BACK" targetRef="THE_COURIER_COULD_NOT_FIND_THE_ADDRESS" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="REFUNDED" name="Refunded">
+      <bpmn:endEvent id="REFUNDED__end" />
+    </bpmn:subProcess>
+    <bpmn:boundaryEvent id="NOT_YET_COLLECTED__clock" attachedToRef="COLLECTION_BOOKED" cancelActivity="false">
+      <bpmn:timerEventDefinition />
+    </bpmn:boundaryEvent>
+    <bpmn:sendTask id="NOT_YET_COLLECTED__message" name="Remind Customer support" />
+    <bpmn:endEvent id="NOT_YET_COLLECTED__end" />
+    <bpmn:sequenceFlow id="Flow_ASKED__to__APPROVED" name="Support has agreed to take it back" sourceRef="ASKED" targetRef="APPROVED" />
+    <bpmn:sequenceFlow id="Flow_APPROVED__to__COLLECTION_BOOKED" name="The courier has been booked to collect the parcel" sourceRef="APPROVED" targetRef="COLLECTION_BOOKED" />
+    <bpmn:sequenceFlow id="Flow_COLLECTION_BOOKED__to__REFUNDED" name="The money is back with the customer" sourceRef="COLLECTION_BOOKED" targetRef="REFUNDED" />
+    <bpmn:sequenceFlow id="Flow_NOT_YET_COLLECTED__clock__to__NOT_YET_COLLECTED__message" name="Not yet collected: 1st, 2nd reminder" sourceRef="NOT_YET_COLLECTED__clock" targetRef="NOT_YET_COLLECTED__message" />
+    <bpmn:sequenceFlow id="Flow_NOT_YET_COLLECTED__message__to__NOT_YET_COLLECTED__end" sourceRef="NOT_YET_COLLECTED__message" targetRef="NOT_YET_COLLECTED__end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_returning-a-parcel">
+    <bpmndi:BPMNPlane id="Plane_returning-a-parcel" bpmnElement="Collaboration_returning-a-parcel">
+      <bpmndi:BPMNShape id="Shape_Participant_returning-a-parcel" bpmnElement="Participant_returning-a-parcel" isHorizontal="true">
+        <dc:Bounds x="28" y="28" width="1815.28" height="582" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_CUSTOMER" bpmnElement="Lane_CUSTOMER" isHorizontal="true">
+        <dc:Bounds x="58" y="28" width="1785.28" height="236" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_SUPPORT" bpmnElement="Lane_SUPPORT" isHorizontal="true">
+        <dc:Bounds x="58" y="264" width="1785.28" height="346" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ASKED" bpmnElement="ASKED" isExpanded="true">
+        <dc:Bounds x="124" y="34" width="456.66" height="462" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ASKED__start" bpmnElement="ASKED__start">
+        <dc:Bounds x="150" y="322" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS" bpmnElement="CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS">
+        <dc:Bounds x="214" y="308" width="171.77" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_APPROVE_THE_RETURN" bpmnElement="APPROVE_THE_RETURN">
+        <dc:Bounds x="415.77" y="308" width="130.1" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CANCEL_THE_RETURN" bpmnElement="CANCEL_THE_RETURN">
+        <dc:Bounds x="150" y="186" width="121.73" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CANCEL_THE_RETURN__end" bpmnElement="CANCEL_THE_RETURN__end">
+        <dc:Bounds x="301.73" y="200" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DECLINE_THE_RETURN" bpmnElement="DECLINE_THE_RETURN">
+        <dc:Bounds x="365.73" y="422" width="124.93" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_DECLINE_THE_RETURN__end" bpmnElement="DECLINE_THE_RETURN__end">
+        <dc:Bounds x="520.66" y="436" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_APPROVED" bpmnElement="APPROVED" isExpanded="true">
+        <dc:Bounds x="729.88" y="270" width="172.07" height="112" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_BOOK_A_COLLECTION" bpmnElement="BOOK_A_COLLECTION">
+        <dc:Bounds x="755.88" y="308" width="120.07" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_COLLECTION_BOOKED" bpmnElement="COLLECTION_BOOKED" isExpanded="true">
+        <dc:Bounds x="1045.71" y="34" width="531.98" height="462" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_BOOK_A_COLLECTION__answer" bpmnElement="BOOK_A_COLLECTION__answer">
+        <dc:Bounds x="1071.71" y="308" width="139.63" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_THE_PARCEL_ARRIVED_BACK" bpmnElement="THE_PARCEL_ARRIVED_BACK">
+        <dc:Bounds x="1241.33" y="308" width="155.07" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CHANGE_THE_COLLECTION_DAY" bpmnElement="CHANGE_THE_COLLECTION_DAY">
+        <dc:Bounds x="1071.71" y="186" width="169.6" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_THE_COURIER_COULD_NOT_FIND_THE_ADDRESS" bpmnElement="THE_COURIER_COULD_NOT_FIND_THE_ADDRESS">
+        <dc:Bounds x="1472.05" y="436" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_REFUNDED" bpmnElement="REFUNDED" isExpanded="true">
+        <dc:Bounds x="1731.28" y="34" width="86" height="112" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_REFUNDED__end" bpmnElement="REFUNDED__end">
+        <dc:Bounds x="1757.28" y="86" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_NOT_YET_COLLECTED__clock" bpmnElement="NOT_YET_COLLECTED__clock">
+        <dc:Bounds x="1339.68" y="479" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_NOT_YET_COLLECTED__message" bpmnElement="NOT_YET_COLLECTED__message">
+        <dc:Bounds x="1390.68" y="532" width="170.28" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_NOT_YET_COLLECTED__end" bpmnElement="NOT_YET_COLLECTED__end">
+        <dc:Bounds x="1590.96" y="546" width="34" height="34" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Participant_COURIER" bpmnElement="Participant_COURIER" isHorizontal="true">
+        <dc:Bounds x="58" y="660" width="1785.28" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_ASKED__start__to__CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS" bpmnElement="Flow_ASKED__start__to__CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS">
+        <di:waypoint x="184" y="339" />
+        <di:waypoint x="214" y="339" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS__to__APPROVE_THE_RETURN" bpmnElement="Flow_CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS__to__APPROVE_THE_RETURN">
+        <di:waypoint x="385.77" y="339" />
+        <di:waypoint x="415.77" y="339" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_CANCEL_THE_RETURN__to__CANCEL_THE_RETURN__end" bpmnElement="Flow_CANCEL_THE_RETURN__to__CANCEL_THE_RETURN__end">
+        <di:waypoint x="271.73" y="217" />
+        <di:waypoint x="301.73" y="217" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_DECLINE_THE_RETURN__to__DECLINE_THE_RETURN__end" bpmnElement="Flow_DECLINE_THE_RETURN__to__DECLINE_THE_RETURN__end">
+        <di:waypoint x="490.66" y="453" />
+        <di:waypoint x="520.66" y="453" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_BOOK_A_COLLECTION__answer__to__THE_PARCEL_ARRIVED_BACK" bpmnElement="Flow_BOOK_A_COLLECTION__answer__to__THE_PARCEL_ARRIVED_BACK">
+        <di:waypoint x="1211.33" y="339" />
+        <di:waypoint x="1241.33" y="339" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_THE_PARCEL_ARRIVED_BACK__to__THE_COURIER_COULD_NOT_FIND_THE_ADDRESS" bpmnElement="Flow_THE_PARCEL_ARRIVED_BACK__to__THE_COURIER_COULD_NOT_FIND_THE_ADDRESS">
+        <di:waypoint x="1396.4" y="339" />
+        <di:waypoint x="1489.05" y="339" />
+        <di:waypoint x="1489.05" y="436" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_ASKED__to__APPROVED" bpmnElement="Flow_ASKED__to__APPROVED">
+        <di:waypoint x="580.66" y="339" />
+        <di:waypoint x="729.88" y="339" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_APPROVED__to__COLLECTION_BOOKED" bpmnElement="Flow_APPROVED__to__COLLECTION_BOOKED">
+        <di:waypoint x="901.95" y="339" />
+        <di:waypoint x="1045.71" y="339" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_COLLECTION_BOOKED__to__REFUNDED" bpmnElement="Flow_COLLECTION_BOOKED__to__REFUNDED">
+        <di:waypoint x="1577.69" y="339" />
+        <di:waypoint x="1705.28" y="339" />
+        <di:waypoint x="1705.28" y="103" />
+        <di:waypoint x="1731.28" y="103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_NOT_YET_COLLECTED__clock__to__NOT_YET_COLLECTED__message" bpmnElement="Flow_NOT_YET_COLLECTED__clock__to__NOT_YET_COLLECTED__message">
+        <di:waypoint x="1356.68" y="513" />
+        <di:waypoint x="1356.68" y="563" />
+        <di:waypoint x="1390.68" y="563" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_NOT_YET_COLLECTED__message__to__NOT_YET_COLLECTED__end" bpmnElement="Flow_NOT_YET_COLLECTED__message__to__NOT_YET_COLLECTED__end">
+        <di:waypoint x="1560.96" y="563" />
+        <di:waypoint x="1590.96" y="563" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_BOOK_A_COLLECTION__to__COURIER" bpmnElement="Flow_BOOK_A_COLLECTION__to__COURIER">
+        <di:waypoint x="815.92" y="370" />
+        <di:waypoint x="815.92" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_COURIER__to__BOOK_A_COLLECTION__answer" bpmnElement="Flow_COURIER__to__BOOK_A_COLLECTION__answer">
+        <di:waypoint x="1141.52" y="660" />
+        <di:waypoint x="1141.52" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_COURIER__to__THE_PARCEL_ARRIVED_BACK" bpmnElement="Flow_COURIER__to__THE_PARCEL_ARRIVED_BACK">
+        <di:waypoint x="1318.87" y="660" />
+        <di:waypoint x="1318.87" y="370" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

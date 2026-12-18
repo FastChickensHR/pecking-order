@@ -1,6 +1,6 @@
 # Peck: writing a process down
 
-**Status: preview.** This guide describes the language. The command cannot read `.peck` files yet; that comes next. Until the first release, the meaning of a line may still change.
+**Status: preview.** The Java library in [`java/`](../java/) reads, checks and writes Peck, and turns it into the JSON form and back. The drawing command cannot draw from a `.peck` file yet; that comes next. Until the first release, the meaning of a line may still change.
 
 Peck is a way of writing down a process — something people take part in that has a start, an end, and steps in between — so that the people in it can read it and correct it, and so that a picture of it can be drawn from it every time it changes.
 
@@ -55,6 +55,13 @@ process Approving an expense claim
 ```
 
 `process` names it. `from` (where it was written down from) and `as of` (when) are optional; a picture of a process with an `as of` says so in its corner.
+
+A process that a running system publishes about itself says where, instead of `from` and `as of`:
+
+```text
+process Signing up for the newsletter
+  published at: /processes/newsletter
+```
 
 ### Who takes part
 
@@ -167,13 +174,13 @@ Two lanes, parties, phases, reminders or `can end with` endings with the same id
 The checker explains a mistake in Peck's own words, with the line:
 
 ```text
-line 14: "remind approvers" — there is no lane "approvers"; the lanes are claimant, approver, finance
-line 22: phase Paid has no "starts" line; every phase but the first needs one
-line 30: "can end with" on the last phase — the process already ends there
-line 19: "can refuse" on the step into the second phase — there is no phase before the first to go back to
+line 16: "remind approvers" — there is no lane "approvers"; the lanes are claimant, approver, finance
+line 16: "can refuse" on the step into the second phase — there is no phase before the first to go back to
+line 24: phase "Paid" has no "starts" line; every phase but the first needs one
+line 27: "can end with" on the last phase — the process already ends there
 ```
 
-It refuses a process it cannot draw honestly rather than drawing something that is not in it.
+It says every mistake it finds, not just the first, and refuses a process it cannot draw honestly rather than drawing something that is not in it.
 
 ## All the lines on one page
 
@@ -181,6 +188,7 @@ It refuses a process it cannot draw honestly rather than drawing something that 
 process <name>
   from: <where it was written down from>         optional
   as of: <date>                                  optional
+  published at: <address>                        instead of from and as of
 
 lanes
   <short name>: <name>
