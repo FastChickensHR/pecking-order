@@ -8,6 +8,9 @@ import com.fastchickenshr.peckingorder.Definition.Phase;
 import com.fastchickenshr.peckingorder.Definition.Reminder;
 import com.fastchickenshr.peckingorder.Definition.Step;
 import com.fastchickenshr.peckingorder.Definition.Wait;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -53,11 +56,13 @@ public final class Runner {
   private final Definition process;
   private final Settings settings;
   private final List<Phase> phases;
+  private final String version;
 
   private Runner(Definition process, Settings settings) {
     this.process = process;
     this.settings = settings;
     this.phases = process.phases();
+    this.version = versionOf(process);
   }
 
   /** Runs {@code process} with the default settings. */
@@ -88,9 +93,70 @@ public final class Runner {
     return process;
   }
 
-  /** The first happening of a new Case, in the first phase. */
+  /**
+   * The version of the process: twelve letters and digits worked out from everything it says, so
+   * any change to it, and only a change, gives a new version.
+   */
+  public String version() {
+    return version;
+  }
+
+  /** The first happening of a new Case, in the first phase, under this version of the process. */
   public Happening.Started start(String caseId, ZoneId zone, Instant at) {
-    return new Happening.Started(caseId, zone, at);
+    return new Happening.Started(caseId, zone, version, at);
+  }
+
+  /** The version of the process the Case started under. */
+  public static String startedUnder(List<Happening> history) {
+    if (history.isEmpty() || !(history.getFirst() instanceof Happening.Started started)) {
+      throw new IllegalArgumentException("a Case's record begins with the happening that started it");
+    }
+    return started.version();
+  }
+
+  /**
+   * Why {@code newer} can't take this process's place while {@code openCases} are running: each
+   * Case that is in a phase the newer version removes, or that the newer version would put in a
+   * different phase from the one it is in. None means every open Case carries on, phase by phase.
+   *
+   * <p>Phases are matched by id, so renaming a phase, or rewording anything, never stands in the
+   * way; give a renamed phase its old id in square brackets to keep it the same phase.
+   */
+  public List<String> checkChange(Definition newer, Map<String, List<Happening>> openCases,
+      Instant at) {
+    Runner next = new Runner(newer, settings);
+    List<String> problems = new ArrayList<>();
+    for (Map.Entry<String, List<Happening>> c : openCases.entrySet()) {
+      State before = replay(c.getValue(), at);
+      if (before.over) continue;
+      Phase in = phases.get(before.phase);
+      boolean kept = newer.phases().stream().anyMatch(p -> p.id().equals(in.id()));
+      if (!kept) {
+        problems.add("the Case " + c.getKey() + " is in " + in.name()
+            + ", which the new version removes");
+        continue;
+      }
+      State after = next.replay(c.getValue(), at);
+      Phase there = newer.phases().get(after.phase);
+      if (!there.id().equals(in.id()) || after.over) {
+        problems.add("the Case " + c.getKey() + " is in " + in.name()
+            + ", and the new version would put it in " + there.name()
+            + (after.over ? ", over" : ""));
+      }
+    }
+    return problems;
+  }
+
+  private static String versionOf(Definition process) {
+    try {
+      byte[] hash = MessageDigest.getInstance("SHA-256")
+          .digest(JsonForm.write(process).getBytes(StandardCharsets.UTF_8));
+      StringBuilder hex = new StringBuilder();
+      for (int i = 0; i < 6; i++) hex.append(String.format("%02x", hash[i]));
+      return hex.toString();
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
   }
 
   /** Where the Case stands at {@code at}. */
