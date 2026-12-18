@@ -1,0 +1,27 @@
+process Publishing an article
+  from: a neutral example for the drawing command
+  as of: 2026-12-17
+
+lanes
+  writer: The writer
+  editor: The editor
+
+phase Writing
+  means: The article has been started
+
+phase In edit
+  means: The draft is with the editor
+  starts when writer do: Hand in the draft
+    first: Write a headline
+    can repeat
+
+phase Scheduled
+  means: The editor has accepted it and set a day
+  starts when editor do: Accept and schedule
+    can refuse: Ask for changes
+  stop when editor do: Drop the article
+
+phase Published
+  means: The article is out
+  starts on: The publication day arrives
+  remind writer before it starts: Last proofread

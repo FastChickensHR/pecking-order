@@ -1,0 +1,31 @@
+process Returning a parcel
+  from: a neutral example for the drawing command
+  as of: 2026-12-18
+
+lanes
+  customer: The customer
+  support: Customer support
+
+parties
+  courier: The courier
+
+phase Asked
+  means: The customer has asked to send something back
+  stop when customer do: Cancel the return
+  stop when support do: Decline the return
+
+phase Approved
+  means: Support has agreed to take it back
+  starts when support do: Approve the return
+    first: Check it was bought in the last 30 days
+
+phase Collection booked
+  means: The courier has been booked to collect the parcel
+  starts when support send to courier: Book a collection
+  also customer do: Change the collection day
+  can end with: The courier could not find the address
+  remind support 2 times: Not yet collected
+
+phase Refunded
+  means: The money is back with the customer
+  starts when support hear from courier: The parcel arrived back
