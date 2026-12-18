@@ -113,7 +113,14 @@
         "phase": "COLLECTION_BOOKED"
       },
       "lane": "SUPPORT",
-      "escalation": 2
+      "escalation": 2,
+      "wait": {
+        "days": [
+          2,
+          4
+        ],
+        "counting": "WORKING_DAYS"
+      }
     }
   ]
 }

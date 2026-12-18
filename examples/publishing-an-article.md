@@ -25,5 +25,5 @@ A neutral example of a process, written in Peck in [publishing-an-article.peck](
 ## Reminders
 
 <!-- reminders:begin — written by the drawing command from publishing-an-article.peck; do not edit between the markers -->
-- **Last proofread** — counts back to the day **Published** begins; the writer are reminded once.
+- **Last proofread** — counts back to the day **Published** begins; the writer are reminded once: 2 days before.
 <!-- reminders:end -->

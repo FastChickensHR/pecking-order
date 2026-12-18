@@ -5,6 +5,7 @@ import com.fastchickenshr.peckingorder.Definition.Named;
 import com.fastchickenshr.peckingorder.Definition.Party;
 import com.fastchickenshr.peckingorder.Definition.Phase;
 import com.fastchickenshr.peckingorder.Definition.Reminder;
+import com.fastchickenshr.peckingorder.Definition.Wait;
 import com.fastchickenshr.peckingorder.Definition.Source;
 import com.fastchickenshr.peckingorder.Definition.Step;
 import java.util.ArrayList;
@@ -34,7 +35,8 @@ final class JsonForm {
   private static final Set<String> STEP =
       Set.of("id", "displayName", "kind", "lane", "party", "checklist", "mayRepeat", "refusal");
   private static final Set<String> REMINDER =
-      Set.of("id", "displayName", "anchor", "lane", "escalation");
+      Set.of("id", "displayName", "anchor", "lane", "escalation", "wait");
+  private static final Set<String> WAIT = Set.of("days", "counting");
   private static final Set<String> ANCHOR = Set.of("kind", "phase", "counts");
 
   /** Reads the JSON text, adding every mistake in its shape to {@code problems}. */
@@ -223,7 +225,31 @@ final class JsonForm {
           times = 0;
         }
       }
-      return new Reminder(text(r, "id"), name, text(r, "lane"), phase, back, times, r.line);
+      return new Reminder(text(r, "id"), name, text(r, "lane"), phase, back, times, wait(r, name), r.line);
+    }
+
+    Wait wait(Json.Obj r, String name) {
+      Object w = r.get("wait");
+      if (w == null) return null;
+      if (!(w instanceof Json.Obj o)) {
+        problem(r, "the reminder \"" + name + "\" has a \"wait\" that is not { \"days\": [...], \"counting\": ... }");
+        return null;
+      }
+      only(o, WAIT, "a reminder's wait");
+      List<Integer> days = new ArrayList<>();
+      if (o.get("days") instanceof List<?> list) {
+        for (Object n : list) {
+          if (n instanceof Long d && d >= 0 && d <= Integer.MAX_VALUE) days.add(d.intValue());
+          else problem(o, "the reminder \"" + name + "\" waits a number of days that is not a whole number");
+        }
+      } else {
+        problem(o, "the reminder \"" + name + "\" has a \"wait\" without its \"days\"");
+      }
+      Object counting = o.get("counting");
+      if (!"WORKING_DAYS".equals(counting) && !"DAYS".equals(counting)) {
+        problem(o, "the reminder \"" + name + "\" counts its wait in \"WORKING_DAYS\" or \"DAYS\"");
+      }
+      return new Wait(days, "WORKING_DAYS".equals(counting));
     }
   }
 
@@ -283,6 +309,12 @@ final class JsonForm {
           reminder.put("anchor", anchor);
           reminder.put("lane", r.lane());
           reminder.put("escalation", r.times());
+          if (r.waits() != null) {
+            Map<String, Object> wait = new LinkedHashMap<>();
+            wait.put("days", r.waits().days().stream().map(Long::valueOf).toList());
+            wait.put("counting", r.waits().workingDays() ? "WORKING_DAYS" : "DAYS");
+            reminder.put("wait", wait);
+          }
           reminders.add(reminder);
         });
     top.put("reminders", reminders);

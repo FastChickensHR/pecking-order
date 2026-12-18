@@ -32,6 +32,7 @@ phase Published
   means: The article is out
   starts on: The publication day arrives
   remind writer before it starts: Last proofread
+    wait: 2 days
 ```
 
 Read it top to bottom and you have the process. The rest of this guide explains each line.
@@ -150,12 +151,16 @@ A phase may have any number of `also`, `stop when`, `can end with` and `remind` 
 
 ```text
   remind approver 2 times: Not yet approved
+    wait: 2 and 5 working days
   remind writer before it starts: Last proofread
+    wait: 2 days
 ```
 
-A **reminder** goes to a lane when nothing has happened for a while. Written under a phase, it counts from the day that phase starts; `2 times` means it repeats, each time after longer than the last (once, if you leave the number out). How long each wait is belongs to whatever runs the process, not to the picture, so Peck does not say it.
+A **reminder** goes to a lane when nothing has happened for a while. Written under a phase, it counts from the day that phase starts; `2 times` means it repeats, each time after longer than the last (once, if you leave the number out). It speaks only while it is that lane's turn.
 
-With `before it starts`, a reminder counts back to the day the phase starts instead — a lead time, most useful before a phase that starts on a date — and is drawn on the phase before, where the waiting happens. It can go on any phase but the first, since nothing comes before the first.
+`wait`, indented under the reminder, says how long it waits before each time: one number for each time, each longer than the last, in `working days` or in `days`. It is a default: whatever runs the process may change it, say for one customer. Leave it out and whatever runs the process must say. The picture does not show it; the steps in words do.
+
+With `before it starts`, a reminder counts back to the day the phase starts instead — a lead time, most useful before a phase that starts on a date — and is drawn on the phase before, where the waiting happens. It can go on any phase but the first, since nothing comes before the first. Its waits count back too, so each is shorter than the last: `wait: 10, 5 and 2 days`.
 
 ## Names and ids
 
@@ -208,6 +213,7 @@ phase <name>
   stop when <lane> do | send to <party> | hear from <party>: <name>
   can end with: <name>
   remind <lane> [<n> times] [before it starts]: <name>
+    wait: <n>, <n> and <n> [working] days        optional; one number for each time
 ```
 
 Every file in [`examples/`](../examples/) is written in Peck beside its JSON form; the two say the same thing.

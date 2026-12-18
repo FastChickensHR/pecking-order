@@ -5,6 +5,7 @@ import com.fastchickenshr.peckingorder.Definition.Named;
 import com.fastchickenshr.peckingorder.Definition.Party;
 import com.fastchickenshr.peckingorder.Definition.Phase;
 import com.fastchickenshr.peckingorder.Definition.Reminder;
+import com.fastchickenshr.peckingorder.Definition.Wait;
 import com.fastchickenshr.peckingorder.Definition.Source;
 import com.fastchickenshr.peckingorder.Definition.Step;
 import java.util.ArrayList;
@@ -34,6 +35,8 @@ final class PeckForm {
   private static final Pattern STOP_WHEN = Pattern.compile("^stop when (\\S+) " + VERB + ": (\\S.*)$");
   private static final Pattern REMIND = Pattern.compile(
       "^remind (\\S+)(?: ([0-9]+) times?)?( before it starts)?: (\\S.*)$");
+  private static final Pattern WAIT = Pattern.compile(
+      "^wait: ([0-9]+(?:, [0-9]+)*(?: and [0-9]+)?) (working )?days?$");
   private static final Pattern SAID = Pattern.compile("^([a-z][a-z ]*?): (\\S.*)$");
 
   /** An id made from a name: {@code In edit} becomes {@code IN_EDIT}. */
@@ -75,7 +78,7 @@ final class PeckForm {
   }
 
   private record WrittenReminder(String id, String name, String lane, int phase,
-      boolean beforeItStarts, int times, int line) {}
+      boolean beforeItStarts, int times, Wait[] waits, int line) {}
 
   private static final class Reading {
     final List<Problem> problems;
@@ -91,6 +94,7 @@ final class PeckForm {
     String block = "";
     Written underStarts;
     boolean underStartsOn;
+    WrittenReminder underRemind;
     int line;
 
     Reading(List<Problem> problems) {
@@ -136,6 +140,7 @@ final class PeckForm {
     void top(String content) {
       underStarts = null;
       underStartsOn = false;
+      underRemind = null;
       Matcher m;
       if ((m = Pattern.compile("^process (\\S.*)$").matcher(content)).matches()) {
         if (name != null) {
@@ -165,6 +170,7 @@ final class PeckForm {
     void second(String content) {
       underStarts = null;
       underStartsOn = false;
+      underRemind = null;
       switch (block) {
         case "process" -> processLine(content);
         case "lanes", "parties" -> takingPart(content);
@@ -250,8 +256,9 @@ final class PeckForm {
           }
           if (times < 1) problem("a reminder is sent at least once");
         }
-        reminders.add(new WrittenReminder(n[1], n[0], m.group(1), phases.size() - 1,
-            m.group(3) != null, Math.max(times, 1), line));
+        underRemind = new WrittenReminder(n[1], n[0], m.group(1), phases.size() - 1,
+            m.group(3) != null, Math.max(times, 1), new Wait[1], line);
+        reminders.add(underRemind);
       } else {
         problem(usage(content));
       }
@@ -267,6 +274,10 @@ final class PeckForm {
     }
 
     void third(String content) {
+      if (underRemind != null) {
+        waitLine(content, underRemind);
+        return;
+      }
       if (underStarts == null) {
         problem(underStartsOn
             ? "\"first\", \"can repeat\" and \"can refuse\" go under a \"starts when\" line; nobody does anything when a date arrives"
@@ -287,6 +298,30 @@ final class PeckForm {
       }
     }
 
+    void waitLine(String content, WrittenReminder r) {
+      Matcher m = WAIT.matcher(content);
+      if (!m.matches()) {
+        problem(content.startsWith("wait")
+            ? "\"wait\" is written \"wait: 2, 5 and 10 working days\", or in days, one number for each time the reminder is sent"
+            : "under a \"remind\" line goes only \"wait:\"");
+        return;
+      }
+      if (r.waits()[0] != null) {
+        problem("\"wait\" is given twice");
+        return;
+      }
+      List<Integer> days = new ArrayList<>();
+      for (String n : m.group(1).split(", | and ")) {
+        try {
+          days.add(Integer.parseInt(n));
+        } catch (NumberFormatException e) {
+          problem("\"" + n + "\" is not a whole number of days");
+          return;
+        }
+      }
+      r.waits()[0] = new Wait(days, m.group(2) != null);
+    }
+
     static String usage(String content) {
       String word = content.split("[ :]", 2)[0];
       return switch (word) {
@@ -299,6 +334,7 @@ final class PeckForm {
         case "can" -> "\"can end with\" is written \"can end with: <name>\"; \"can repeat\" and \"can refuse\" go under a \"starts when\" line";
         case "remind" -> "\"remind\" is written \"remind <lane> [<n> times] [before it starts]: <name>\"";
         case "first" -> "\"first\" goes under a \"starts when\" line, indented by two more spaces";
+        case "wait" -> "\"wait\" goes under a \"remind\" line, indented by two more spaces";
         default -> "\"" + content + "\" is not a line Peck knows under a phase";
       };
     }
@@ -324,7 +360,7 @@ final class PeckForm {
           problems.add(new Problem(r.line(), "\"remind " + r.lane() + "\" — " + noSuch("lane", r.lane(), laneBy.keySet())));
         }
         built2.add(new Reminder(r.id(), r.name(), lane == null ? null : lane.id(),
-            phases.get(r.phase()).id, r.beforeItStarts(), r.times(), r.line()));
+            phases.get(r.phase()).id, r.beforeItStarts(), r.times(), r.waits()[0], r.line()));
       }
       Source.Kind kind = publishedAt != null ? Source.Kind.PUBLISHED : Source.Kind.WRITTEN_BY_HAND;
       if (publishedAt != null && (from != null || asOf != null)) {
@@ -439,9 +475,19 @@ final class PeckForm {
         if (r.times() != 1) b.append(' ').append(r.times()).append(" times");
         if (r.beforeItStarts()) b.append(" before it starts");
         b.append(": ").append(named(r.name(), r.id())).append('\n');
+        if (r.waits() != null) b.append("    wait: ").append(waitWords(r.waits())).append('\n');
       }
     }
     return b.toString();
+  }
+
+  /** {@code 2, 5 and 10 working days}; {@code 1 day}. */
+  static String waitWords(Wait w) {
+    List<String> n = w.days().stream().map(String::valueOf).toList();
+    String numbers = n.size() == 1 ? n.getFirst()
+        : String.join(", ", n.subList(0, n.size() - 1)) + " and " + n.getLast();
+    boolean one = n.size() == 1 && w.days().getFirst() == 1;
+    return numbers + (w.workingDays() ? " working" : "") + (one ? " day" : " days");
   }
 
   private static void takingPart(StringBuilder b, String shortName, String id, String name) {

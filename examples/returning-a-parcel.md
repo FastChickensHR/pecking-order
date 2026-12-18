@@ -29,5 +29,5 @@ A neutral example of a process, written in Peck in [returning-a-parcel.peck](ret
 ## Reminders
 
 <!-- reminders:begin — written by the drawing command from returning-a-parcel.peck; do not edit between the markers -->
-- **Not yet collected** — counts from the day **Collection booked** begins; Customer support are reminded twice, each after longer than the last.
+- **Not yet collected** — counts from the day **Collection booked** begins; Customer support are reminded twice: after 2 and 4 working days.
 <!-- reminders:end -->

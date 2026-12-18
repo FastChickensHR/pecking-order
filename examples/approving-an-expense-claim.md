@@ -28,5 +28,5 @@ A neutral example of a process, written in Peck in [approving-an-expense-claim.p
 ## Reminders
 
 <!-- reminders:begin — written by the drawing command from approving-an-expense-claim.peck; do not edit between the markers -->
-- **Not yet approved** — counts from the day **Submitted** begins; Their approver are reminded twice, each after longer than the last.
+- **Not yet approved** — counts from the day **Submitted** begins; Their approver are reminded twice: after 2 and 5 working days.
 <!-- reminders:end -->
