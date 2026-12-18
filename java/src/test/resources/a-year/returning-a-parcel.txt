@@ -1,0 +1,35 @@
+2027-01-04 Mon
+  parcel-1: started
+  parcel-1: jo (support) took "Approve the return" — refused: "Approve the return" can't be taken yet: first "Check it was bought in the last 30 days"
+  parcel-1: checked off "Check it was bought in the last 30 days"
+  parcel-1: jo (support) took "Approve the return"
+  parcel-1 is in Approved, support's turn
+2027-01-05 Tue
+  parcel-1: jo (support) took "Book a collection"
+  parcel-1 is in Collection booked, support's turn
+2027-01-06 Wed
+  parcel-1: heard from courier about "Book a collection"
+2027-01-07 Thu
+  parcel-1: reminded support, "Not yet collected", 1 of 2
+2027-01-08 Fri
+  parcel-1: pat (customer) took "Change the collection day"
+2027-01-11 Mon
+  parcel-1: reminded support, "Not yet collected", 2 of 2
+2027-01-13 Wed
+  parcel-1: heard from courier about "The parcel arrived back"
+  parcel-1 is in Refunded, the end
+2027-04-14 Wed
+  parcel-2: started
+  parcel-2: checked off "Check it was bought in the last 30 days"
+  parcel-2: jo (support) took "Approve the return"
+  parcel-2 is in Approved, support's turn
+2027-04-15 Thu
+  parcel-2: jo (support) took "Book a collection"
+  parcel-2 is in Collection booked, support's turn
+2027-04-16 Fri
+  parcel-2: ended: "The courier could not find the address"
+  parcel-2 is in Collection booked, ended with "The courier could not find the address"
+2027-07-23 Fri
+  parcel-3: started
+  parcel-3: pat (customer) took "Cancel the return"
+  parcel-3 is in Asked, ended with "Cancel the return"

@@ -20,7 +20,7 @@ For anything bigger than a fix, open an issue first and say what a reader of the
 - **A picture is drawn, never drawn on.** Nothing is added to a picture by hand. A thin picture is a sign that the process needs to say more.
 - **Nothing to install at run time.** The Java library and the drawing have no dependencies, so `--check` runs in seconds in a build.
 
-Then open a pull request. Run `mvn -f java test` and `cd drawing && npm test` first, and add a test for whatever proves your change.
+Then open a pull request. Run `mvn -f java test` and `cd drawing && npm test` first, and add a test for whatever proves your change. A change to how a process runs may change the diaries of a year of Cases in `java/src/test/resources/a-year/`: write them afresh with `mvn -f java test -Da-year.write`, and read every changed line before keeping it.
 
 **Licensing:** by submitting a change you agree it is MIT-licensed (inbound = outbound). No DCO, no CLA.
 

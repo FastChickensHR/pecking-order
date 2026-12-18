@@ -1,0 +1,47 @@
+2027-01-04 Mon
+  claim-1: started
+  claim-1: kim (claimant) took "Submit the claim" — refused: "Submit the claim" can't be taken yet: first "Attach the receipts" and "Say what it was for"
+  claim-1: checked off "Attach the receipts"
+  claim-1 is in Drafting, claimant's turn
+2027-01-05 Tue
+  claim-1: checked off "Say what it was for"
+  claim-1: kim (claimant) took "Submit the claim"
+  claim-1 is in Submitted, approver's turn
+2027-01-07 Thu
+  claim-1: reminded approver, "Not yet approved", 1 of 2
+2027-01-08 Fri
+  claim-1: kim (claimant) took "Remind the approver"
+2027-01-11 Mon
+  claim-1: ash (approver) refused "Approve the claim": The taxi receipt is missing
+  claim-1 is in Drafting, claimant's turn
+2027-01-12 Tue
+  claim-1: kim (claimant) took "Submit the claim"
+  claim-1 is in Submitted, approver's turn
+2027-01-14 Thu
+  claim-1: reminded approver, "Not yet approved", 1 of 2
+2027-01-15 Fri
+  claim-1: lou (finance) took "Pay the claim" — refused: "Pay the claim" can't be taken yet: the Case is in Submitted, and "Approve the claim" comes first
+2027-01-18 Mon
+  claim-1: ash (approver) took "Approve the claim"
+  claim-1 is in Approved, finance's turn
+2027-01-19 Tue
+  claim-1: lou (finance) took "Pay the claim"
+  claim-1 is in Paid, the end
+2027-02-03 Wed
+  claim-2: started
+  claim-2 is in Drafting, claimant's turn
+2027-02-04 Thu
+  claim-2: kim (claimant) took "Discard the claim"
+  claim-2 is in Drafting, ended with "Discard the claim"
+2027-02-05 Fri
+  claim-2: checked off "Attach the receipts" — refused: the Case is over: it ended with "Discard the claim"
+2027-03-05 Fri
+  claim-3: started
+  claim-3: checked off "Attach the receipts"
+  claim-3: checked off "Say what it was for"
+  claim-3: kim (claimant) took "Submit the claim"
+  claim-3 is in Submitted, approver's turn
+2027-03-09 Tue
+  claim-3: reminded approver, "Not yet approved", 1 of 2
+2027-03-12 Fri
+  claim-3: reminded approver, "Not yet approved", 2 of 2
