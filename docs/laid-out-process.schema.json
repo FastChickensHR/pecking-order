@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FastChickensHR/pecking-order/docs/laid-out-process.schema.json",
+  "title": "A laid-out process",
+  "description": "Everything a picture of a process is drawn from: every box, circle, line and word with its exact place, in pixels from the top left, and the width of the words set beside a line. The layout writes it; whatever draws the picture reads it and needs nothing else, not even the lettering's width tables. Version 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name", "width", "height", "corner", "pool", "lanes", "phases", "nodes", "edges", "messages", "parties"],
+  "properties": {
+    "version": { "const": 1, "description": "Which version of this file it is. A change that would mislead an older reader of the file raises it." },
+    "name": { "type": "string", "description": "The process's name." },
+    "width": { "type": "number" },
+    "height": { "type": "number", "description": "Without the corner label; a picture that has one is that much taller, with everything else moved down by it." },
+    "corner": {
+      "description": "The label in the top corner of a process written by hand, or null.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["words", "w", "h"],
+          "properties": {
+            "words": { "type": "string" },
+            "w": { "type": "number", "description": "How wide the words are." },
+            "h": { "type": "number", "description": "How much taller the picture is for it." }
+          }
+        }
+      ]
+    },
+    "pool": {
+      "description": "The frame round every lane, with the process's name down its left edge, in the strip from titleX to x.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "x", "y", "w", "h", "titleX"],
+      "properties": {
+        "name": { "type": "string" },
+        "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" },
+        "titleX": { "type": "number" }
+      }
+    },
+    "lanes": { "type": "array", "items": { "$ref": "#/$defs/named" }, "description": "One band across the picture for each lane, top to bottom, with its name down its left edge." },
+    "phases": { "type": "array", "items": { "$ref": "#/$defs/named" }, "description": "One box for each phase, left to right, with its name in the top left." },
+    "nodes": {
+      "type": "array",
+      "description": "Everything drawn inside or between the phases.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "x", "y", "w", "h"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "enum": ["start", "end", "task", "send", "receive", "timer", "clock", "gateway"],
+            "description": "start: where the process begins. end: where it ends; with outcome, an ending nobody chose. task: something a lane does. send and receive: something sent to or heard from a party. timer: a reminder's clock on a phase's edge. clock: waiting for a date to arrive, with the date's lines beneath. gateway: the decision where a step can be refused."
+          },
+          "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" },
+          "lines": { "type": "array", "items": { "type": "string" }, "description": "The words, already broken into lines." },
+          "loop": { "const": true, "description": "It can be done again: drawn with the repeat mark." },
+          "outcome": { "const": true, "description": "An ending nobody chose: drawn in the colour for trouble." }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "description": "The arrows the process moves along, each a line through its points ending in an arrowhead.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from", "to", "points"],
+        "properties": {
+          "id": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" },
+          "points": { "$ref": "#/$defs/points" },
+          "lines": { "type": "array", "items": { "type": "string" }, "description": "Words set above the arrow, centred on linesAt's x." },
+          "linesW": { "type": "number", "description": "How wide the widest of the lines is." },
+          "linesAt": { "$ref": "#/$defs/point", "description": "The middle of the words, across; and where their top is." },
+          "label": { "type": "string", "description": "A short name set beside the arrow." },
+          "labelW": { "type": "number", "description": "How wide the label is." },
+          "labelAt": { "$ref": "#/$defs/point", "description": "Where the label sits; without it, beside the arrow's first stretch." }
+        }
+      }
+    },
+    "messages": {
+      "type": "array",
+      "description": "The dashed lines between a lane's work and a party.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "from", "to", "points"],
+        "properties": {
+          "id": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" },
+          "points": { "$ref": "#/$defs/points" }
+        }
+      }
+    },
+    "parties": { "type": "array", "items": { "$ref": "#/$defs/named" }, "description": "One box for each party, beneath the lanes, with its name in the middle." }
+  },
+  "$defs": {
+    "named": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "x", "y", "w", "h"],
+      "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" },
+        "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" }
+      }
+    },
+    "point": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "points": { "type": "array", "items": { "$ref": "#/$defs/point" }, "minItems": 2 }
+  }
+}

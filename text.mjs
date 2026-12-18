@@ -40,8 +40,7 @@ export function measure(text, faceName, sizePx, where = '') {
       throw new Error(
         `The picture cannot be drawn: the lettering does not carry "${ch}" ` +
           `(character ${cp})${where ? ` in "${where}"` : ''}. ` +
-          `Either write the words with characters the faces carry, or widen the ` +
-          `set in bin/process-pictures/fonts/refresh.sh and run it.`,
+          `Write the words with characters the faces carry.`,
       )
     }
     units += w

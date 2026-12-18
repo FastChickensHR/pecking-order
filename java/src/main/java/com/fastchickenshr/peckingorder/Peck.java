@@ -65,4 +65,22 @@ public final class Peck {
   public static String toJson(Definition d) {
     return JsonForm.write(d);
   }
+
+  /** The words on the corner of a picture of a process written by hand, unless others are given. */
+  public static final String CORNER_WORDS = "Written by hand";
+
+  /**
+   * The laid-out process: everything its picture is drawn from, as the text of its file
+   * (described by {@code docs/laid-out-process.schema.json}).
+   *
+   * @throws IllegalArgumentException when the lettering does not carry a character in its words
+   */
+  public static String layOut(Definition d) {
+    return layOut(d, CORNER_WORDS);
+  }
+
+  /** As {@link #layOut(Definition)}, with other words on the corner of a process written by hand. */
+  public static String layOut(Definition d, String cornerWords) {
+    return Layout.file(Layout.of(d, cornerWords));
+  }
 }
