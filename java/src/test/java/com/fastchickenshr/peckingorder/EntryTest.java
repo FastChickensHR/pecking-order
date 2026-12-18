@@ -21,9 +21,10 @@ class EntryTest {
   Stream<DynamicTest> eachExamplesEntryIsAlreadyWhatJavaWrites() throws IOException {
     return ExamplesTest.names().stream().map(name -> DynamicTest.dynamicTest(name, () -> {
       String entry = Files.readString(EXAMPLES.resolve(name + ".md"));
-      String file = name + ".json";
-      assertEquals(entry, Peck.fillEntry(entry, Peck.read(EXAMPLES.resolve(file)), file, name + ".md", ""), "from its JSON");
-      assertEquals(entry, Peck.fillEntry(entry, Peck.read(EXAMPLES.resolve(name + ".peck")), file, name + ".md", ""), "from its Peck");
+      // The command reads the Peck, so the entry names the Peck file.
+      String file = name + ".peck";
+      assertEquals(entry, Peck.fillEntry(entry, Peck.read(EXAMPLES.resolve(file)), file, name + ".md", ""), "from its Peck");
+      assertEquals(entry, Peck.fillEntry(entry, Peck.read(EXAMPLES.resolve(name + ".json")), file, name + ".md", ""), "from its JSON");
     }));
   }
 

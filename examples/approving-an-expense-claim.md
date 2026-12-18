@@ -6,7 +6,7 @@ A neutral example of a process, written in Peck in [approving-an-expense-claim.p
 
 ## Steps
 
-<!-- steps:begin — written by the drawing command from approving-an-expense-claim.json; do not edit between the markers -->
+<!-- steps:begin — written by the drawing command from approving-an-expense-claim.peck; do not edit between the markers -->
 1. **Drafting** — The claim has been started.
    - **Discard the claim** can be done here and ends the process.
    - Whose turn: the person claiming.
@@ -27,6 +27,6 @@ A neutral example of a process, written in Peck in [approving-an-expense-claim.p
 
 ## Reminders
 
-<!-- reminders:begin — written by the drawing command from approving-an-expense-claim.json; do not edit between the markers -->
+<!-- reminders:begin — written by the drawing command from approving-an-expense-claim.peck; do not edit between the markers -->
 - **Not yet approved** — counts from the day **Submitted** begins; Their approver are reminded twice, each after longer than the last.
 <!-- reminders:end -->

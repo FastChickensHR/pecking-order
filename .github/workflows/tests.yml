@@ -19,8 +19,6 @@ jobs:
         with:
           node-version: 22
       - run: node draw.mjs --self-test
-      - name: The examples' pictures and entries are up to date
-        run: node draw.mjs --dir examples --check
 
   picture:
     name: The TypeScript drawing draws today's pictures
@@ -56,3 +54,25 @@ jobs:
           cache-dependency-path: java/pom.xml
       - if: steps.has.outputs.java == 'yes'
         run: mvn -B -f java/pom.xml test
+
+  examples:
+    name: The command keeps the examples up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: java/pom.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: mvn -B -q -f java/pom.xml -DskipTests package
+      - name: Every entry is up to date
+        run: java -jar java/target/pecking-order-*.jar examples --laid-out examples/laid-out --check
+      - name: Every picture is up to date
+        run: node drawing/src/cli.ts examples/laid-out examples --check
+      - name: Every laid-out file is up to date
+        run: git diff --exit-code examples/laid-out

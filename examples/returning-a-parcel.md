@@ -6,7 +6,7 @@ A neutral example of a process, written in Peck in [returning-a-parcel.peck](ret
 
 ## Steps
 
-<!-- steps:begin — written by the drawing command from returning-a-parcel.json; do not edit between the markers -->
+<!-- steps:begin — written by the drawing command from returning-a-parcel.peck; do not edit between the markers -->
 1. **Asked** — The customer has asked to send something back.
    - **Cancel the return** can be done here and ends the process.
    - **Decline the return** can be done here and ends the process.
@@ -28,6 +28,6 @@ A neutral example of a process, written in Peck in [returning-a-parcel.peck](ret
 
 ## Reminders
 
-<!-- reminders:begin — written by the drawing command from returning-a-parcel.json; do not edit between the markers -->
+<!-- reminders:begin — written by the drawing command from returning-a-parcel.peck; do not edit between the markers -->
 - **Not yet collected** — counts from the day **Collection booked** begins; Customer support are reminded twice, each after longer than the last.
 <!-- reminders:end -->

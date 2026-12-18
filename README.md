@@ -29,7 +29,19 @@ phase Scheduled
 
 Early. The drawing has been used for real on a catalogue of business processes that is checked on every pull request, and it is being made general here. There is **no npm package yet**. Until the first release, clone the repository and run it with Node 22 or later. There is nothing to install.
 
-## Use
+## Use, with Peck (before the first release)
+
+Two halves, run one after the other: Java reads, checks and lays out every process in a folder and fills in each entry; the TypeScript drawing draws each picture.
+
+```bash
+mvn -f java -DskipTests package                   # once: builds java/target/pecking-order-*.jar
+java -jar java/target/pecking-order-*.jar my-processes --laid-out build/laid-out
+node drawing/src/cli.ts build/laid-out my-processes
+```
+
+Add `--check` to both to write nothing and fail when an entry or a picture is stale. `--only <name>` lays out one process, and `--settings <file>` gives both halves the catalogue's own words and colours. A process is a `<name>.peck` file, or a `<name>.json` one; kept in both forms, the two must say the same thing. The laid-out folder is the command's own: build it anywhere, and leave it out of your repository. The examples' are kept, in [`examples/laid-out/`](examples/laid-out/), only so the tests can hold both halves to them.
+
+## Use, as today
 
 ```bash
 node draw.mjs --dir my-processes                 # draw every definition in the folder
