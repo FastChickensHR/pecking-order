@@ -1,5 +1,5 @@
 {
-  "name": "@fastchickenshr/pecking-order",
+  "name": "pecking-order-javascript-reference",
   "version": "0.0.0",
   "private": true,
   "description": "BPMN pictures drawn from a definition with no arrows: an SVG and a standard BPMN 2.0 file, checked in your build.",
