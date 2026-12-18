@@ -108,7 +108,14 @@
         "phase": "SUBMITTED"
       },
       "lane": "APPROVER",
-      "escalation": 2
+      "escalation": 2,
+      "wait": {
+        "days": [
+          2,
+          5
+        ],
+        "counting": "WORKING_DAYS"
+      }
     }
   ]
 }

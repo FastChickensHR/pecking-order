@@ -84,7 +84,13 @@
         "counts": "BACK"
       },
       "lane": "WRITER",
-      "escalation": 1
+      "escalation": 1,
+      "wait": {
+        "days": [
+          2
+        ],
+        "counting": "DAYS"
+      }
     }
   ]
 }

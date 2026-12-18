@@ -74,9 +74,21 @@ public record Definition(
 
   /**
    * A reminder to a lane when nothing has happened for a while, counted from the day a phase
-   * starts or, {@code beforeItStarts}, back to it; sent {@code times} times.
+   * starts or, {@code beforeItStarts}, back to it; sent {@code times} times. {@code waits} says how
+   * long each wait is, or is {@code null} when the process leaves that to whatever runs it.
    */
   public record Reminder(
       String id, String name, String lane, String phase, boolean beforeItStarts, int times,
-      int line) {}
+      Wait waits, int line) {}
+
+  /**
+   * How long a reminder waits before each time it is sent, in the order they are sent: days
+   * from the day its phase starts, or, for a reminder before it starts, days before that day.
+   * {@code workingDays} counts only working days; otherwise every day counts.
+   */
+  public record Wait(List<Integer> days, boolean workingDays) {
+    public Wait {
+      days = List.copyOf(days);
+    }
+  }
 }

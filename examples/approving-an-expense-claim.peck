@@ -21,6 +21,7 @@ phase Submitted
     first: Say what it was for
   also claimant do: Remind the approver
   remind approver 2 times: Not yet approved
+    wait: 2 and 5 working days
 
 phase Approved
   means: The approver has agreed to pay it

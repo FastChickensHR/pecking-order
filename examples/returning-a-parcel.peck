@@ -25,6 +25,7 @@ phase Collection booked
   also customer do: Change the collection day
   can end with: The courier could not find the address
   remind support 2 times: Not yet collected
+    wait: 2 and 4 working days
 
 phase Refunded
   means: The money is back with the customer

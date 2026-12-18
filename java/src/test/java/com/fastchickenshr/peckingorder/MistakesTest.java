@@ -218,4 +218,61 @@ class MistakesTest {
     assertEquals(List.of("line 3: not readable as JSON: expected a name in quotes"),
         e.problems().stream().map(Problem::toString).toList());
   }
+
+  static final String WAITS_UNDER = "  means: The claim waits for the approver\n";
+
+  @Test
+  void aReminderSaysHowLongItWaits() throws NotDrawableException {
+    String peck = with("    first: Attach the receipts\n", "  remind approver 3 times: Not yet approved\n    wait: 2, 5 and 10 working days\n");
+    Definition d = Peck.readPeck(peck, "test.peck");
+    assertEquals(new Definition.Wait(List.of(2, 5, 10), true), d.reminders().getFirst().waits());
+    assertEquals(peck, Peck.toPeck(d));
+    assertEquals(d.reminders(), Peck.readJson(Peck.toJson(d), "test.json").reminders().stream()
+        .map(r -> new Definition.Reminder(r.id(), r.name(), r.lane(), r.phase(), r.beforeItStarts(), r.times(), r.waits(), d.reminders().getFirst().line()))
+        .toList());
+  }
+
+  @Test
+  void oneDayIsWrittenAsADay() throws NotDrawableException {
+    String peck = with("    first: Attach the receipts\n", "  remind approver: Not yet approved\n    wait: 1 day\n");
+    assertEquals(peck, Peck.toPeck(Peck.readPeck(peck, "test.peck")));
+  }
+
+  @Test
+  void oneWaitForEachTime() {
+    assertEquals(List.of("line 16: the reminder \"Not yet approved\" is sent 3 times, so it waits 3 times, not 2"),
+        mistakes(with(WAITS_UNDER, "  remind approver 3 times: Not yet approved\n    wait: 2 and 4 days\n")));
+  }
+
+  @Test
+  void eachWaitIsLongerThanTheLast() {
+    assertEquals(List.of("line 16: the reminder \"Not yet approved\" waits longer each time, as in \"wait: 2, 5 and 10 days\""),
+        mistakes(with(WAITS_UNDER, "  remind approver 2 times: Not yet approved\n    wait: 6 and 2 days\n")));
+  }
+
+  @Test
+  void countingBackEachWaitIsShorter() {
+    String peck = with("  starts when approver do: Approve the claim\n    can refuse: Send it back\n",
+        "  remind finance 2 times before it starts: Payment due\n    wait: 2 and 4 days\n");
+    assertEquals(List.of("line 23: the reminder \"Payment due\" counts back, so each wait is shorter than the last, as in \"wait: 10, 5 and 2 days\""),
+        mistakes(peck));
+  }
+
+  @Test
+  void waitGoesUnderAReminder() {
+    assertEquals(List.of("line 16: \"wait\" goes under a \"remind\" line, indented by two more spaces"),
+        mistakes(with(WAITS_UNDER, "  wait: 4 days\n")));
+    assertEquals(List.of("line 18: under a \"starts when\" line go \"first:\", \"can repeat\" or \"can refuse:\""),
+        mistakes(with("    first: Attach the receipts\n", "    wait: 4 days\n")));
+    assertEquals(List.of("line 17: under a \"remind\" line goes only \"wait:\""),
+        mistakes(with(WAITS_UNDER, "  remind approver: Not yet approved\n    first: Sign it\n")));
+  }
+
+  @Test
+  void aWaitIsWrittenInDays() {
+    assertEquals(List.of("line 17: \"wait\" is written \"wait: 2, 5 and 10 working days\", or in days, one number for each time the reminder is sent"),
+        mistakes(with(WAITS_UNDER, "  remind approver: Not yet approved\n    wait: a week\n")));
+    assertEquals(List.of("line 18: \"wait\" is given twice"),
+        mistakes(with(WAITS_UNDER, "  remind approver: Not yet approved\n    wait: 4 days\n    wait: 6 days\n")));
+  }
 }

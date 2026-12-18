@@ -25,3 +25,4 @@ phase Published
   means: The article is out
   starts on: The publication day arrives
   remind writer before it starts: Last proofread
+    wait: 2 days

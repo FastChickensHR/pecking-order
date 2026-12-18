@@ -132,7 +132,29 @@ final class Checker {
           problem(r.line(), "\"before it starts\" on the first phase — nothing comes before the first");
         }
         if (r.times() < 1) problem(r.line(), "a reminder is sent at least once");
+        if (r.waits() != null) waits(r);
       }
+    }
+
+    /** One wait for each time it is sent, each further from the day it counts from than the last. */
+    void waits(Reminder r) {
+      List<Integer> days = r.waits().days();
+      String called = "the reminder \"" + r.name() + "\"";
+      if (days.size() != r.times()) {
+        problem(r.line(), called + " is sent " + r.times() + (r.times() == 1 ? " time" : " times") + ", so it waits "
+            + r.times() + (r.times() == 1 ? " time" : " times") + ", not " + days.size());
+        return;
+      }
+      for (int i = 1; i < days.size(); i++) {
+        boolean inOrder = r.beforeItStarts() ? days.get(i) < days.get(i - 1) : days.get(i) > days.get(i - 1);
+        if (!inOrder) {
+          problem(r.line(), r.beforeItStarts()
+              ? called + " counts back, so each wait is shorter than the last, as in \"wait: 10, 5 and 2 days\""
+              : called + " waits longer each time, as in \"wait: 2, 5 and 10 days\"");
+          return;
+        }
+      }
+      if (days.stream().anyMatch(d -> d < 0)) problem(r.line(), called + " cannot wait less than no days");
     }
 
     void step(Step w, Set<String> laneIds, Set<String> partyIds, boolean startsPhase) {

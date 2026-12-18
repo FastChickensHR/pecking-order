@@ -83,7 +83,8 @@ final class Entry {
       String counting = r.beforeItStarts()
           ? "counts back to the day **" + phase.name() + "** begins"
           : "counts from the day **" + phase.name() + "** begins";
-      lines.add("- **" + r.name() + "** — " + counting + "; " + laneName(d, r.lane()) + " " + heard(r.times()) + ".");
+      lines.add("- **" + r.name() + "** — " + counting + "; " + laneName(d, r.lane()) + " "
+          + (r.waits() == null ? heard(r.times()) : heard(r)) + ".");
     }
     lines.add(REMINDERS_END);
     return String.join("\n", lines);
@@ -120,6 +121,13 @@ final class Entry {
     List<String> words = List.of("once", "twice", "three times", "four times", "five times", "six times",
         "seven times", "eight times", "nine times");
     return "are reminded " + (n - 1 < words.size() ? words.get(n - 1) : n + " times") + ", each after longer than the last";
+  }
+
+  /** With its waits: "are reminded three times: after 2, 5 and 10 working days". */
+  private static String heard(Reminder r) {
+    String times = r.times() == 1 ? "once" : heard(r.times()).replace("are reminded ", "").replace(", each after longer than the last", "");
+    String waits = PeckForm.waitWords(r.waits());
+    return "are reminded " + times + (r.beforeItStarts() ? ": " + waits + " before" : ": after " + waits);
   }
 
   private static String how(Definition d, Step step) {
