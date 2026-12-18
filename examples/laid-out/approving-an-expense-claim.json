@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "name": "Approving an expense claim",
+  "width": 1872.2177500000003,
+  "height": 716,
+  "corner": {
+    "words": "Written by hand, as of 2026-12-17",
+    "w": 171.787,
+    "h": 22
+  },
+  "pool": {
+    "name": "Approving an expense claim",
+    "x": 58,
+    "y": 28,
+    "w": 1786.2177500000003,
+    "h": 556,
+    "titleX": 28
+  },
+  "lanes": [
+    {
+      "id": "CLAIMANT",
+      "name": "The person claiming",
+      "x": 58,
+      "y": 28,
+      "w": 1786.2177500000003,
+      "h": 202
+    },
+    {
+      "id": "APPROVER",
+      "name": "Their approver",
+      "x": 58,
+      "y": 230,
+      "w": 1786.2177500000003,
+      "h": 232
+    },
+    {
+      "id": "FINANCE",
+      "name": "Finance",
+      "x": 58,
+      "y": 462,
+      "w": 1786.2177500000003,
+      "h": 122
+    }
+  ],
+  "phases": [
+    {
+      "id": "DRAFTING",
+      "name": "Drafting",
+      "x": 124,
+      "y": 34,
+      "w": 556.634,
+      "h": 192
+    },
+    {
+      "id": "SUBMITTED",
+      "name": "Submitted",
+      "x": 831.7292500000001,
+      "y": 34,
+      "w": 192.514,
+      "h": 314
+    },
+    {
+      "id": "APPROVED",
+      "name": "Approved",
+      "x": 1249.6180000000002,
+      "y": 468,
+      "w": 168,
+      "h": 112
+    },
+    {
+      "id": "PAID",
+      "name": "Paid",
+      "x": 1574.5617500000003,
+      "y": 34,
+      "w": 243.656,
+      "h": 546
+    }
+  ],
+  "nodes": [
+    {
+      "id": "DRAFTING__start",
+      "kind": "start",
+      "x": 150,
+      "y": 86,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "ATTACH_THE_RECEIPTS",
+      "kind": "task",
+      "x": 214,
+      "y": 72,
+      "w": 131.81400000000002,
+      "h": 62,
+      "lines": [
+        "Attach the receipts"
+      ]
+    },
+    {
+      "id": "SAY_WHAT_IT_WAS_FOR",
+      "kind": "task",
+      "x": 375.814,
+      "y": 72,
+      "w": 130.27800000000002,
+      "h": 62,
+      "lines": [
+        "Say what it was for"
+      ]
+    },
+    {
+      "id": "SUBMIT_THE_CLAIM",
+      "kind": "task",
+      "x": 536.0920000000001,
+      "y": 72,
+      "w": 118.542,
+      "h": 62,
+      "lines": [
+        "Submit the claim"
+      ]
+    },
+    {
+      "id": "DISCARD_THE_CLAIM",
+      "kind": "task",
+      "x": 150,
+      "y": 152,
+      "w": 120.732,
+      "h": 62,
+      "lines": [
+        "Discard the claim"
+      ]
+    },
+    {
+      "id": "DISCARD_THE_CLAIM__end",
+      "kind": "end",
+      "x": 300.73199999999997,
+      "y": 166,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "APPROVE_THE_CLAIM",
+      "kind": "task",
+      "x": 857.7292500000001,
+      "y": 274,
+      "w": 125.50200000000001,
+      "h": 62,
+      "lines": [
+        "Approve the claim"
+      ]
+    },
+    {
+      "id": "REMIND_THE_APPROVER",
+      "kind": "task",
+      "x": 857.7292500000001,
+      "y": 152,
+      "w": 140.514,
+      "h": 62,
+      "lines": [
+        "Remind the approver"
+      ]
+    },
+    {
+      "id": "PAY_THE_CLAIM",
+      "kind": "send",
+      "x": 1275.6180000000002,
+      "y": 506,
+      "w": 116,
+      "h": 62,
+      "lines": [
+        "Pay the claim"
+      ]
+    },
+    {
+      "id": "PAY_THE_CLAIM__answer",
+      "kind": "receive",
+      "x": 1600.5617500000003,
+      "y": 506,
+      "w": 127.656,
+      "h": 62,
+      "lines": [
+        "The bank's answer"
+      ]
+    },
+    {
+      "id": "PAID__end",
+      "kind": "end",
+      "x": 1758.2177500000003,
+      "y": 86,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "SUBMITTED__decision",
+      "kind": "gateway",
+      "x": 1046.24325,
+      "y": 284,
+      "w": 42,
+      "h": 42
+    },
+    {
+      "id": "NOT_YET_APPROVED__clock",
+      "kind": "timer",
+      "x": 903.4802500000001,
+      "y": 331,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "NOT_YET_APPROVED__message",
+      "kind": "send",
+      "x": 954.4802500000001,
+      "y": 384,
+      "w": 150.63,
+      "h": 62,
+      "lines": [
+        "Remind Their approver"
+      ]
+    },
+    {
+      "id": "NOT_YET_APPROVED__end",
+      "kind": "end",
+      "x": 1135.1102500000002,
+      "y": 398,
+      "w": 34,
+      "h": 34
+    }
+  ],
+  "edges": [
+    {
+      "id": "DRAFTING__start__to__ATTACH_THE_RECEIPTS",
+      "from": "DRAFTING__start",
+      "to": "ATTACH_THE_RECEIPTS",
+      "points": [
+        [
+          184,
+          103
+        ],
+        [
+          214,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "ATTACH_THE_RECEIPTS__to__SAY_WHAT_IT_WAS_FOR",
+      "from": "ATTACH_THE_RECEIPTS",
+      "to": "SAY_WHAT_IT_WAS_FOR",
+      "points": [
+        [
+          345.814,
+          103
+        ],
+        [
+          375.814,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "SAY_WHAT_IT_WAS_FOR__to__SUBMIT_THE_CLAIM",
+      "from": "SAY_WHAT_IT_WAS_FOR",
+      "to": "SUBMIT_THE_CLAIM",
+      "points": [
+        [
+          506.09200000000004,
+          103
+        ],
+        [
+          536.0920000000001,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "DISCARD_THE_CLAIM__to__DISCARD_THE_CLAIM__end",
+      "from": "DISCARD_THE_CLAIM",
+      "to": "DISCARD_THE_CLAIM__end",
+      "points": [
+        [
+          270.73199999999997,
+          183
+        ],
+        [
+          300.73199999999997,
+          183
+        ]
+      ]
+    },
+    {
+      "id": "PAY_THE_CLAIM__answer__to__PAID__end",
+      "from": "PAY_THE_CLAIM__answer",
+      "to": "PAID__end",
+      "points": [
+        [
+          1728.2177500000003,
+          537
+        ],
+        [
+          1743.2177500000003,
+          537
+        ],
+        [
+          1743.2177500000003,
+          103
+        ],
+        [
+          1758.2177500000003,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "DRAFTING__to__SUBMITTED",
+      "from": "DRAFTING",
+      "to": "SUBMITTED",
+      "points": [
+        [
+          680.634,
+          103
+        ],
+        [
+          805.7292500000001,
+          103
+        ],
+        [
+          805.7292500000001,
+          305
+        ],
+        [
+          831.7292500000001,
+          305
+        ]
+      ],
+      "lines": [
+        "The claim waits for the",
+        "approver"
+      ],
+      "linesW": 111.09525000000001,
+      "linesAt": [
+        756.181625,
+        68
+      ]
+    },
+    {
+      "id": "SUBMITTED__to__SUBMITTED__decision",
+      "from": "SUBMITTED",
+      "to": "SUBMITTED__decision",
+      "points": [
+        [
+          1024.24325,
+          305
+        ],
+        [
+          1046.24325,
+          305
+        ]
+      ]
+    },
+    {
+      "id": "SUBMITTED__decision__to__APPROVED",
+      "from": "SUBMITTED__decision",
+      "to": "APPROVED",
+      "points": [
+        [
+          1088.24325,
+          305
+        ],
+        [
+          1223.6180000000002,
+          305
+        ],
+        [
+          1223.6180000000002,
+          537
+        ],
+        [
+          1249.6180000000002,
+          537
+        ]
+      ],
+      "lines": [
+        "The approver has agreed",
+        "to pay it"
+      ],
+      "linesW": 121.37475,
+      "linesAt": [
+        1168.930625,
+        270
+      ]
+    },
+    {
+      "id": "SUBMITTED__decision__refused__DRAFTING",
+      "from": "SUBMITTED__decision",
+      "to": "DRAFTING",
+      "points": [
+        [
+          1067.24325,
+          284
+        ],
+        [
+          1067.24325,
+          40
+        ],
+        [
+          402.317,
+          40
+        ],
+        [
+          402.317,
+          34
+        ]
+      ],
+      "label": "Send it back",
+      "labelW": 60.7635
+    },
+    {
+      "id": "APPROVED__to__PAID",
+      "from": "APPROVED",
+      "to": "PAID",
+      "points": [
+        [
+          1417.6180000000002,
+          537
+        ],
+        [
+          1574.5617500000003,
+          537
+        ]
+      ],
+      "lines": [
+        "The bank has confirmed",
+        "the payment"
+      ],
+      "linesW": 116.94375,
+      "linesAt": [
+        1496.0898750000001,
+        502
+      ]
+    },
+    {
+      "id": "NOT_YET_APPROVED__clock__to__NOT_YET_APPROVED__message",
+      "from": "NOT_YET_APPROVED__clock",
+      "to": "NOT_YET_APPROVED__message",
+      "points": [
+        [
+          920.4802500000001,
+          365
+        ],
+        [
+          920.4802500000001,
+          415
+        ],
+        [
+          954.4802500000001,
+          415
+        ]
+      ],
+      "label": "Not yet approved: 1st, 2nd reminder",
+      "labelW": 173.47575,
+      "labelAt": [
+        928.4802500000001,
+        375
+      ]
+    },
+    {
+      "id": "NOT_YET_APPROVED__message__to__NOT_YET_APPROVED__end",
+      "from": "NOT_YET_APPROVED__message",
+      "to": "NOT_YET_APPROVED__end",
+      "points": [
+        [
+          1105.1102500000002,
+          415
+        ],
+        [
+          1135.1102500000002,
+          415
+        ]
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "PAY_THE_CLAIM__to__BANK",
+      "from": "PAY_THE_CLAIM",
+      "to": "BANK",
+      "points": [
+        [
+          1333.6180000000002,
+          568
+        ],
+        [
+          1333.6180000000002,
+          634
+        ]
+      ]
+    },
+    {
+      "id": "BANK__to__PAY_THE_CLAIM__answer",
+      "from": "BANK",
+      "to": "PAY_THE_CLAIM__answer",
+      "points": [
+        [
+          1664.3897500000003,
+          634
+        ],
+        [
+          1664.3897500000003,
+          568
+        ]
+      ]
+    }
+  ],
+  "parties": [
+    {
+      "id": "BANK",
+      "name": "The bank",
+      "x": 58,
+      "y": 634,
+      "w": 1786.2177500000003,
+      "h": 54
+    }
+  ]
+}

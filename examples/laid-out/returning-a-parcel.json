@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "name": "Returning a parcel",
+  "width": 1871.2797500000001,
+  "height": 742,
+  "corner": {
+    "words": "Written by hand, as of 2026-12-18",
+    "w": 172.304,
+    "h": 22
+  },
+  "pool": {
+    "name": "Returning a parcel",
+    "x": 58,
+    "y": 28,
+    "w": 1785.2797500000001,
+    "h": 582,
+    "titleX": 28
+  },
+  "lanes": [
+    {
+      "id": "CUSTOMER",
+      "name": "The customer",
+      "x": 58,
+      "y": 28,
+      "w": 1785.2797500000001,
+      "h": 236
+    },
+    {
+      "id": "SUPPORT",
+      "name": "Customer support",
+      "x": 58,
+      "y": 264,
+      "w": 1785.2797500000001,
+      "h": 346
+    }
+  ],
+  "phases": [
+    {
+      "id": "ASKED",
+      "name": "Asked",
+      "x": 124,
+      "y": 34,
+      "w": 456.66,
+      "h": 462
+    },
+    {
+      "id": "APPROVED",
+      "name": "Approved",
+      "x": 729.8810000000001,
+      "y": 270,
+      "w": 172.072,
+      "h": 112
+    },
+    {
+      "id": "COLLECTION_BOOKED",
+      "name": "Collection booked",
+      "x": 1045.7087500000002,
+      "y": 34,
+      "w": 531.97675,
+      "h": 462
+    },
+    {
+      "id": "REFUNDED",
+      "name": "Refunded",
+      "x": 1731.2797500000001,
+      "y": 34,
+      "w": 86,
+      "h": 112
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ASKED__start",
+      "kind": "start",
+      "x": 150,
+      "y": 322,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS",
+      "kind": "task",
+      "x": 214,
+      "y": 308,
+      "w": 171.768,
+      "h": 62,
+      "lines": [
+        "Check it was bought in the",
+        "last 30 days"
+      ]
+    },
+    {
+      "id": "APPROVE_THE_RETURN",
+      "kind": "task",
+      "x": 415.76800000000003,
+      "y": 308,
+      "w": 130.098,
+      "h": 62,
+      "lines": [
+        "Approve the return"
+      ]
+    },
+    {
+      "id": "CANCEL_THE_RETURN",
+      "kind": "task",
+      "x": 150,
+      "y": 186,
+      "w": 121.73400000000001,
+      "h": 62,
+      "lines": [
+        "Cancel the return"
+      ]
+    },
+    {
+      "id": "CANCEL_THE_RETURN__end",
+      "kind": "end",
+      "x": 301.73400000000004,
+      "y": 200,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "DECLINE_THE_RETURN",
+      "kind": "task",
+      "x": 365.73400000000004,
+      "y": 422,
+      "w": 124.92600000000002,
+      "h": 62,
+      "lines": [
+        "Decline the return"
+      ]
+    },
+    {
+      "id": "DECLINE_THE_RETURN__end",
+      "kind": "end",
+      "x": 520.6600000000001,
+      "y": 436,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "BOOK_A_COLLECTION",
+      "kind": "send",
+      "x": 755.8810000000001,
+      "y": 308,
+      "w": 120.072,
+      "h": 62,
+      "lines": [
+        "Book a collection"
+      ]
+    },
+    {
+      "id": "BOOK_A_COLLECTION__answer",
+      "kind": "receive",
+      "x": 1071.7087500000002,
+      "y": 308,
+      "w": 139.626,
+      "h": 62,
+      "lines": [
+        "The courier's answer"
+      ]
+    },
+    {
+      "id": "THE_PARCEL_ARRIVED_BACK",
+      "kind": "receive",
+      "x": 1241.3347500000002,
+      "y": 308,
+      "w": 155.07,
+      "h": 62,
+      "lines": [
+        "The parcel arrived back"
+      ]
+    },
+    {
+      "id": "CHANGE_THE_COLLECTION_DAY",
+      "kind": "task",
+      "x": 1071.7087500000002,
+      "y": 186,
+      "w": 169.602,
+      "h": 62,
+      "lines": [
+        "Change the collection day"
+      ]
+    },
+    {
+      "id": "THE_COURIER_COULD_NOT_FIND_THE_ADDRESS",
+      "kind": "end",
+      "x": 1472.045125,
+      "y": 436,
+      "w": 34,
+      "h": 34,
+      "outcome": true
+    },
+    {
+      "id": "REFUNDED__end",
+      "kind": "end",
+      "x": 1757.2797500000001,
+      "y": 86,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "NOT_YET_COLLECTED__clock",
+      "kind": "timer",
+      "x": 1339.6779375,
+      "y": 479,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "NOT_YET_COLLECTED__message",
+      "kind": "send",
+      "x": 1390.6779375,
+      "y": 532,
+      "w": 170.28,
+      "h": 62,
+      "lines": [
+        "Remind Customer support"
+      ]
+    },
+    {
+      "id": "NOT_YET_COLLECTED__end",
+      "kind": "end",
+      "x": 1590.9579375,
+      "y": 546,
+      "w": 34,
+      "h": 34
+    }
+  ],
+  "edges": [
+    {
+      "id": "ASKED__start__to__CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS",
+      "from": "ASKED__start",
+      "to": "CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS",
+      "points": [
+        [
+          184,
+          339
+        ],
+        [
+          214,
+          339
+        ]
+      ]
+    },
+    {
+      "id": "CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS__to__APPROVE_THE_RETURN",
+      "from": "CHECK_IT_WAS_BOUGHT_IN_THE_LAST_30_DAYS",
+      "to": "APPROVE_THE_RETURN",
+      "points": [
+        [
+          385.76800000000003,
+          339
+        ],
+        [
+          415.76800000000003,
+          339
+        ]
+      ]
+    },
+    {
+      "id": "CANCEL_THE_RETURN__to__CANCEL_THE_RETURN__end",
+      "from": "CANCEL_THE_RETURN",
+      "to": "CANCEL_THE_RETURN__end",
+      "points": [
+        [
+          271.73400000000004,
+          217
+        ],
+        [
+          301.73400000000004,
+          217
+        ]
+      ]
+    },
+    {
+      "id": "DECLINE_THE_RETURN__to__DECLINE_THE_RETURN__end",
+      "from": "DECLINE_THE_RETURN",
+      "to": "DECLINE_THE_RETURN__end",
+      "points": [
+        [
+          490.6600000000001,
+          453
+        ],
+        [
+          520.6600000000001,
+          453
+        ]
+      ]
+    },
+    {
+      "id": "BOOK_A_COLLECTION__answer__to__THE_PARCEL_ARRIVED_BACK",
+      "from": "BOOK_A_COLLECTION__answer",
+      "to": "THE_PARCEL_ARRIVED_BACK",
+      "points": [
+        [
+          1211.3347500000002,
+          339
+        ],
+        [
+          1241.3347500000002,
+          339
+        ]
+      ]
+    },
+    {
+      "id": "THE_PARCEL_ARRIVED_BACK__to__THE_COURIER_COULD_NOT_FIND_THE_ADDRESS",
+      "from": "THE_PARCEL_ARRIVED_BACK",
+      "to": "THE_COURIER_COULD_NOT_FIND_THE_ADDRESS",
+      "points": [
+        [
+          1396.4047500000001,
+          339
+        ],
+        [
+          1489.045125,
+          339
+        ],
+        [
+          1489.045125,
+          436
+        ]
+      ],
+      "lines": [
+        "The courier could not find",
+        "the address"
+      ],
+      "linesW": 125.28075,
+      "linesAt": [
+        1489.045125,
+        395
+      ]
+    },
+    {
+      "id": "ASKED__to__APPROVED",
+      "from": "ASKED",
+      "to": "APPROVED",
+      "points": [
+        [
+          580.6600000000001,
+          339
+        ],
+        [
+          729.8810000000001,
+          339
+        ]
+      ],
+      "lines": [
+        "Support has agreed to",
+        "take it back"
+      ],
+      "linesW": 109.22099999999999,
+      "linesAt": [
+        655.2705000000001,
+        304
+      ]
+    },
+    {
+      "id": "APPROVED__to__COLLECTION_BOOKED",
+      "from": "APPROVED",
+      "to": "COLLECTION_BOOKED",
+      "points": [
+        [
+          901.9530000000001,
+          339
+        ],
+        [
+          1045.7087500000002,
+          339
+        ]
+      ],
+      "lines": [
+        "The courier has been",
+        "booked to collect the",
+        "parcel"
+      ],
+      "linesW": 103.75575,
+      "linesAt": [
+        973.8308750000001,
+        291
+      ]
+    },
+    {
+      "id": "COLLECTION_BOOKED__to__REFUNDED",
+      "from": "COLLECTION_BOOKED",
+      "to": "REFUNDED",
+      "points": [
+        [
+          1577.6855000000003,
+          339
+        ],
+        [
+          1705.2797500000001,
+          339
+        ],
+        [
+          1705.2797500000001,
+          103
+        ],
+        [
+          1731.2797500000001,
+          103
+        ]
+      ],
+      "lines": [
+        "The money is back with",
+        "the customer"
+      ],
+      "linesW": 113.59425,
+      "linesAt": [
+        1654.482625,
+        304
+      ]
+    },
+    {
+      "id": "NOT_YET_COLLECTED__clock__to__NOT_YET_COLLECTED__message",
+      "from": "NOT_YET_COLLECTED__clock",
+      "to": "NOT_YET_COLLECTED__message",
+      "points": [
+        [
+          1356.6779375,
+          513
+        ],
+        [
+          1356.6779375,
+          563
+        ],
+        [
+          1390.6779375,
+          563
+        ]
+      ],
+      "label": "Not yet collected: 1st, 2nd reminder",
+      "labelW": 173.57025,
+      "labelAt": [
+        1364.6779375,
+        523
+      ]
+    },
+    {
+      "id": "NOT_YET_COLLECTED__message__to__NOT_YET_COLLECTED__end",
+      "from": "NOT_YET_COLLECTED__message",
+      "to": "NOT_YET_COLLECTED__end",
+      "points": [
+        [
+          1560.9579375,
+          563
+        ],
+        [
+          1590.9579375,
+          563
+        ]
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "BOOK_A_COLLECTION__to__COURIER",
+      "from": "BOOK_A_COLLECTION",
+      "to": "COURIER",
+      "points": [
+        [
+          815.9170000000001,
+          370
+        ],
+        [
+          815.9170000000001,
+          660
+        ]
+      ]
+    },
+    {
+      "id": "COURIER__to__BOOK_A_COLLECTION__answer",
+      "from": "COURIER",
+      "to": "BOOK_A_COLLECTION__answer",
+      "points": [
+        [
+          1141.5217500000003,
+          660
+        ],
+        [
+          1141.5217500000003,
+          370
+        ]
+      ]
+    },
+    {
+      "id": "COURIER__to__THE_PARCEL_ARRIVED_BACK",
+      "from": "COURIER",
+      "to": "THE_PARCEL_ARRIVED_BACK",
+      "points": [
+        [
+          1318.8697500000003,
+          660
+        ],
+        [
+          1318.8697500000003,
+          370
+        ]
+      ]
+    }
+  ],
+  "parties": [
+    {
+      "id": "COURIER",
+      "name": "The courier",
+      "x": 58,
+      "y": 660,
+      "w": 1785.2797500000001,
+      "h": 54
+    }
+  ]
+}

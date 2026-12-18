@@ -14,7 +14,8 @@ import { readDefinition, checkDefinition } from './definition.mjs'
 import { measure } from './text.mjs'
 import { face, size } from './theme.mjs'
 import { settingsFrom, DEFAULTS } from './settings.mjs'
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { laidOutFile } from './laidout.mjs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -120,6 +121,9 @@ export function selfTest() {
       remindersBlock(def, file)
     })
     expect(`the example ${file} draws`, ok)
+    // The Java layout is held to the same laid-out file, so the two cannot drift apart.
+    const laidOut = readFileSync(join(EXAMPLES, 'laid-out', file), 'utf8')
+    expect(`the example ${file} is laid out as examples/laid-out/${file} says`, laidOutFile(layout(readDefinition(join(EXAMPLES, file)))) === laidOut)
   }
   expect('the party is a second participant, not a lane', bpmn.includes('<bpmn:participant id="Participant_OUTSIDER"'))
   expect('a message reaches the party', bpmn.includes('targetRef="Participant_OUTSIDER"'))

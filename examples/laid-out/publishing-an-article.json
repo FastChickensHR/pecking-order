@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "name": "Publishing an article",
+  "width": 1894.18175,
+  "height": 490,
+  "corner": {
+    "words": "Written by hand, as of 2026-12-17",
+    "w": 171.787,
+    "h": 22
+  },
+  "pool": {
+    "name": "Publishing an article",
+    "x": 58,
+    "y": 28,
+    "w": 1808.18175,
+    "h": 434,
+    "titleX": 28
+  },
+  "lanes": [
+    {
+      "id": "WRITER",
+      "name": "The writer",
+      "x": 58,
+      "y": 28,
+      "w": 1808.18175,
+      "h": 232
+    },
+    {
+      "id": "EDITOR",
+      "name": "The editor",
+      "x": 58,
+      "y": 260,
+      "w": 1808.18175,
+      "h": 202
+    }
+  ],
+  "phases": [
+    {
+      "id": "WRITING",
+      "name": "Writing",
+      "x": 124,
+      "y": 34,
+      "w": 380.842,
+      "h": 112
+    },
+    {
+      "id": "IN_EDIT",
+      "name": "In edit",
+      "x": 674.11275,
+      "y": 34,
+      "w": 342.436,
+      "h": 344
+    },
+    {
+      "id": "SCHEDULED",
+      "name": "Scheduled",
+      "x": 1247.499,
+      "y": 266,
+      "w": 232,
+      "h": 192
+    },
+    {
+      "id": "PUBLISHED",
+      "name": "Published",
+      "x": 1754.18175,
+      "y": 34,
+      "w": 86,
+      "h": 112
+    }
+  ],
+  "nodes": [
+    {
+      "id": "WRITING__start",
+      "kind": "start",
+      "x": 150,
+      "y": 86,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "WRITE_A_HEADLINE",
+      "kind": "task",
+      "x": 214,
+      "y": 72,
+      "w": 116,
+      "h": 62,
+      "lines": [
+        "Write a headline"
+      ]
+    },
+    {
+      "id": "HAND_IN_THE_DRAFT",
+      "kind": "task",
+      "x": 360,
+      "y": 72,
+      "w": 118.842,
+      "h": 62,
+      "lines": [
+        "Hand in the draft"
+      ]
+    },
+    {
+      "id": "HAND_IN_THE_DRAFT__again",
+      "kind": "task",
+      "x": 700.11275,
+      "y": 72,
+      "w": 118.842,
+      "h": 62,
+      "lines": [
+        "Hand in the draft"
+      ],
+      "loop": true
+    },
+    {
+      "id": "ACCEPT_AND_SCHEDULE",
+      "kind": "task",
+      "x": 848.95475,
+      "y": 304,
+      "w": 141.594,
+      "h": 62,
+      "lines": [
+        "Accept and schedule"
+      ]
+    },
+    {
+      "id": "DROP_THE_ARTICLE",
+      "kind": "task",
+      "x": 1273.499,
+      "y": 384,
+      "w": 116,
+      "h": 62,
+      "lines": [
+        "Drop the article"
+      ]
+    },
+    {
+      "id": "DROP_THE_ARTICLE__end",
+      "kind": "end",
+      "x": 1419.499,
+      "y": 398,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "PUBLISHED__end",
+      "kind": "end",
+      "x": 1780.18175,
+      "y": 86,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "IN_EDIT__decision",
+      "kind": "gateway",
+      "x": 1038.54875,
+      "y": 314,
+      "w": 42,
+      "h": 42
+    },
+    {
+      "id": "THE_PUBLICATION_DAY_ARRIVES",
+      "kind": "clock",
+      "x": 1550.166,
+      "y": 318,
+      "w": 34,
+      "h": 34,
+      "lines": [
+        "The publication day arrives"
+      ]
+    },
+    {
+      "id": "LAST_PROOFREAD__clock",
+      "kind": "timer",
+      "x": 1387.499,
+      "y": 441,
+      "w": 34,
+      "h": 34
+    },
+    {
+      "id": "LAST_PROOFREAD__message",
+      "kind": "send",
+      "x": 1438.499,
+      "y": 182,
+      "w": 123.744,
+      "h": 62,
+      "lines": [
+        "Remind the writer"
+      ]
+    },
+    {
+      "id": "LAST_PROOFREAD__end",
+      "kind": "end",
+      "x": 1592.243,
+      "y": 196,
+      "w": 34,
+      "h": 34
+    }
+  ],
+  "edges": [
+    {
+      "id": "WRITING__start__to__WRITE_A_HEADLINE",
+      "from": "WRITING__start",
+      "to": "WRITE_A_HEADLINE",
+      "points": [
+        [
+          184,
+          103
+        ],
+        [
+          214,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "WRITE_A_HEADLINE__to__HAND_IN_THE_DRAFT",
+      "from": "WRITE_A_HEADLINE",
+      "to": "HAND_IN_THE_DRAFT",
+      "points": [
+        [
+          330,
+          103
+        ],
+        [
+          360,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "HAND_IN_THE_DRAFT__again__to__ACCEPT_AND_SCHEDULE",
+      "from": "HAND_IN_THE_DRAFT__again",
+      "to": "ACCEPT_AND_SCHEDULE",
+      "points": [
+        [
+          818.95475,
+          103
+        ],
+        [
+          833.95475,
+          103
+        ],
+        [
+          833.95475,
+          335
+        ],
+        [
+          848.95475,
+          335
+        ]
+      ]
+    },
+    {
+      "id": "DROP_THE_ARTICLE__to__DROP_THE_ARTICLE__end",
+      "from": "DROP_THE_ARTICLE",
+      "to": "DROP_THE_ARTICLE__end",
+      "points": [
+        [
+          1389.499,
+          415
+        ],
+        [
+          1419.499,
+          415
+        ]
+      ]
+    },
+    {
+      "id": "WRITING__to__IN_EDIT",
+      "from": "WRITING",
+      "to": "IN_EDIT",
+      "points": [
+        [
+          504.842,
+          103
+        ],
+        [
+          674.11275,
+          103
+        ]
+      ],
+      "lines": [
+        "The draft is with the editor"
+      ],
+      "linesW": 129.27075,
+      "linesAt": [
+        589.4773749999999,
+        81
+      ]
+    },
+    {
+      "id": "IN_EDIT__to__IN_EDIT__decision",
+      "from": "IN_EDIT",
+      "to": "IN_EDIT__decision",
+      "points": [
+        [
+          1016.5487499999999,
+          335
+        ],
+        [
+          1038.54875,
+          335
+        ]
+      ]
+    },
+    {
+      "id": "IN_EDIT__decision__to__SCHEDULED",
+      "from": "IN_EDIT__decision",
+      "to": "SCHEDULED",
+      "points": [
+        [
+          1080.54875,
+          335
+        ],
+        [
+          1247.499,
+          335
+        ]
+      ],
+      "lines": [
+        "The editor has accepted it",
+        "and set a day"
+      ],
+      "linesW": 126.95025000000001,
+      "linesAt": [
+        1164.0238749999999,
+        300
+      ]
+    },
+    {
+      "id": "IN_EDIT__decision__refused__WRITING",
+      "from": "IN_EDIT__decision",
+      "to": "WRITING",
+      "points": [
+        [
+          1059.54875,
+          314
+        ],
+        [
+          1059.54875,
+          40
+        ],
+        [
+          314.421,
+          40
+        ],
+        [
+          314.421,
+          34
+        ]
+      ],
+      "label": "Ask for changes",
+      "labelW": 79.3905
+    },
+    {
+      "id": "SCHEDULED__to__THE_PUBLICATION_DAY_ARRIVES",
+      "from": "SCHEDULED",
+      "to": "THE_PUBLICATION_DAY_ARRIVES",
+      "points": [
+        [
+          1479.499,
+          335
+        ],
+        [
+          1550.166,
+          335
+        ]
+      ]
+    },
+    {
+      "id": "THE_PUBLICATION_DAY_ARRIVES__to__PUBLISHED",
+      "from": "THE_PUBLICATION_DAY_ARRIVES",
+      "to": "PUBLISHED",
+      "points": [
+        [
+          1584.166,
+          335
+        ],
+        [
+          1728.18175,
+          335
+        ],
+        [
+          1728.18175,
+          103
+        ],
+        [
+          1754.18175,
+          103
+        ]
+      ],
+      "lines": [
+        "The article is out"
+      ],
+      "linesW": 81.34875,
+      "linesAt": [
+        1669.173875,
+        313
+      ]
+    },
+    {
+      "id": "LAST_PROOFREAD__clock__to__LAST_PROOFREAD__message",
+      "from": "LAST_PROOFREAD__clock",
+      "to": "LAST_PROOFREAD__message",
+      "points": [
+        [
+          1404.499,
+          475
+        ],
+        [
+          1404.499,
+          213
+        ],
+        [
+          1438.499,
+          213
+        ]
+      ],
+      "label": "Last proofread, counting back to Published",
+      "labelW": 210.24675,
+      "labelAt": [
+        1412.499,
+        173
+      ]
+    },
+    {
+      "id": "LAST_PROOFREAD__message__to__LAST_PROOFREAD__end",
+      "from": "LAST_PROOFREAD__message",
+      "to": "LAST_PROOFREAD__end",
+      "points": [
+        [
+          1562.243,
+          213
+        ],
+        [
+          1592.243,
+          213
+        ]
+      ]
+    }
+  ],
+  "messages": [],
+  "parties": []
+}

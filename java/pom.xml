@@ -23,6 +23,8 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- A folder of more processes to check, as in -Dmore=../somewhere; empty for none. -->
     <more></more>
+    <!-- A folder of the laid-out files the JavaScript writes for those processes; empty for none. -->
+    <moreLaidOut></moreLaidOut>
   </properties>
 
   <dependencies>
@@ -35,6 +37,16 @@
   </dependencies>
 
   <build>
+    <resources>
+      <!-- The width of every character the picture's lettering carries. -->
+      <resource>
+        <directory>${project.basedir}/../fonts</directory>
+        <targetPath>fonts</targetPath>
+        <includes>
+          <include>*.json</include>
+        </includes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -55,6 +67,7 @@
           <systemPropertyVariables>
             <examples>${project.basedir}/../examples</examples>
             <more>${more}</more>
+            <moreLaidOut>${moreLaidOut}</moreLaidOut>
           </systemPropertyVariables>
         </configuration>
       </plugin>

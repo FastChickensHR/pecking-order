@@ -204,6 +204,7 @@ final class Json {
       case Boolean x -> b.append(x);
       case Integer n -> b.append(n);
       case Long n -> b.append(n);
+      case Double d -> b.append(number(d));
       case Map<?, ?> m -> {
         if (m.isEmpty()) {
           b.append("{}");
@@ -237,6 +238,22 @@ final class Json {
       }
       default -> throw new IllegalArgumentException("cannot write " + v.getClass() + " as JSON");
     }
+  }
+
+  /** A number as JavaScript writes it: {@code 12}, {@code 12.5}, {@code 0.000001}, {@code 1e-7}, {@code 1e+21}. */
+  static String number(double d) {
+    if (Double.isNaN(d) || Double.isInfinite(d)) return "null";
+    if (d == 0) return "0";
+    if (d == Math.rint(d) && Math.abs(d) < 1e21) return Long.toString((long) d);
+    // Java writes the shortest digits that read back as the same number, as JavaScript
+    // does; only where the point goes differs.
+    java.math.BigDecimal exact = new java.math.BigDecimal(Double.toString(d)).stripTrailingZeros();
+    double size = Math.abs(d);
+    if (size >= 1e-6 && size < 1e21) return exact.toPlainString();
+    String digits = exact.unscaledValue().abs().toString();
+    int exponent = digits.length() - 1 - exact.scale();
+    String mantissa = digits.length() == 1 ? digits : digits.charAt(0) + "." + digits.substring(1);
+    return (d < 0 ? "-" : "") + mantissa + "e" + (exponent >= 0 ? "+" : "") + exponent;
   }
 
   private static void quote(StringBuilder b, String s) {
