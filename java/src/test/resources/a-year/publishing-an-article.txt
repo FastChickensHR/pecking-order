@@ -1,0 +1,38 @@
+2027-01-04 Mon
+  article-1: started
+  article-1: checked off "Write a headline"
+  article-1: sam (writer) took "Hand in the draft"
+  article-1 is in In edit, editor's turn
+2027-01-06 Wed
+  article-1: sam (writer) took "Hand in the draft"
+2027-01-07 Thu
+  article-1: "The publication day arrives" set for 2027-01-15
+  article-1: eli (editor) took "Accept and schedule"
+  article-1 is in Scheduled
+2027-01-08 Fri
+  article-1: "The publication day arrives" set for 2027-01-22
+2027-01-20 Wed
+  article-1: reminded writer, "Last proofread", 1 of 1
+2027-01-22 Fri
+  article-1 is in Published, the end
+2027-02-13 Sat
+  article-2: started
+  article-2: checked off "Write a headline"
+  article-2 is in Writing, writer's turn
+2027-02-14 Sun
+  article-2: sam (writer) took "Hand in the draft"
+  article-2 is in In edit, editor's turn
+2027-02-16 Tue
+  article-2: eli (editor) refused "Accept and schedule": Too long
+  article-2 is in Writing, writer's turn
+2027-02-17 Wed
+  article-2: eli (editor) took "Drop the article" — refused: "Drop the article" can be taken only in Scheduled, and the Case is in Writing
+2027-02-18 Thu
+  article-2: sam (writer) took "Hand in the draft"
+  article-2 is in In edit, editor's turn
+2027-02-19 Fri
+  article-2: eli (editor) took "Accept and schedule"
+  article-2 is in Scheduled
+2027-02-20 Sat
+  article-2: eli (editor) took "Drop the article"
+  article-2 is in Scheduled, ended with "Drop the article"
